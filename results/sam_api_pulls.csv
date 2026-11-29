@@ -26,3 +26,5 @@ posted_day,pulled_utc,attempt,requests,total_records,notices_received,status,off
 2026-11-26,2026-11-27T08:17:33Z,1,1,650,650,complete,page
 2026-11-26,2026-11-28T06:28:49Z,2,1,650,650,complete,page
 2026-11-27,2026-11-28T06:28:51Z,1,1,,0,incomplete,page
+2026-11-27,2026-11-29T18:45:30Z,2,1,176,176,complete,page
+2026-11-28,2026-11-29T18:45:34Z,1,1,2,2,complete,page

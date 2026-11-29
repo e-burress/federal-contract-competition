@@ -1,23 +1,23 @@
 {
  "forecast_id": "PIO-F2-threshold-fy2027q1-20261024",
- "as_of": "2026-11-28",
+ "as_of": "2026-11-29",
  "data_from": "2026-10-01",
- "data_to": "2026-11-27",
+ "data_to": "2026-11-28",
  "period": {
   "start": "2026-10-01",
   "end": "2026-12-31"
  },
  "provisional": true,
- "n_base_actions": 38402,
- "n_values_used": 38402,
+ "n_base_actions": 38597,
+ "n_values_used": 38597,
  "quantities": [
   {
    "name": "bunching_ratio_350K",
    "threshold": 350000,
-   "so_far": 1.6371981298330631,
+   "so_far": 1.681691995921672,
    "so_far_95ci": [
-    0.9458999313160511,
-    3.0154605197159987
+    0.9494647942856108,
+    3.1941938176006057
    ],
    "forecast": 2.027,
    "interval80": [
@@ -29,10 +29,10 @@
   {
    "name": "bunching_ratio_250K",
    "threshold": 250000,
-   "so_far": 1.753801615393668,
+   "so_far": 1.7583539685124019,
    "so_far_95ci": [
-    1.2349095753418287,
-    2.5055269758986785
+    1.263423742654252,
+    2.531479945420816
    ],
    "forecast": 1.229,
    "interval80": [
@@ -44,10 +44,10 @@
   {
    "name": "po_share_10_15K",
    "threshold": 15000,
-   "so_far": 0.3622497616777884,
+   "so_far": 0.3629489603024575,
    "so_far_95ci": [
-    0.336510962821735,
-    0.3899428026692087
+    0.3359877126654064,
+    0.39040642722117197
    ],
    "forecast": 0.3607,
    "interval80": [
@@ -60,16 +60,16 @@
  "download_verification": {
   "verified": true,
   "rule": "each file's CSV rows must be within max(5 rows, 0.05 percent) of USAspending's count (search/spending_by_transaction_count) for the same filters and dates",
-  "expected_rows": 56280,
-  "received_rows": 56275,
+  "expected_rows": 56572,
+  "received_rows": 56567,
   "windows": [
    {
     "window": "F2",
     "start": "2026-10-01",
-    "end": "2026-11-27",
+    "end": "2026-11-28",
     "file": "CIVILIAN__F2.zip",
-    "expected_rows": 56280,
-    "received_rows": 56275,
+    "expected_rows": 56572,
+    "received_rows": 56567,
     "verified": true
    }
   ]
