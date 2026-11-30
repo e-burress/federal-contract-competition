@@ -1,11 +1,11 @@
 {
  "schema": 2,
  "source": "SAM.gov Get Opportunities Public API v2 (api.sam.gov), with a personal API key",
- "built_utc": "2026-11-29T18:45:35Z",
- "through": "2026-11-28",
+ "built_utc": "2026-11-30T06:17:19Z",
+ "through": "2026-11-29",
  "window": {
-  "from": "2026-11-22",
-  "to": "2026-11-28",
+  "from": "2026-11-23",
+  "to": "2026-11-29",
   "days": 7,
   "days_pulled": 7
  },
@@ -16,16 +16,16 @@
  "solicitation_notices_posted": {
   "definition": "notices of a solicitation type posted on the days of the window (new solicitations and amendments); distinct_sol_numbers counts each solicitation number once",
   "all": {
-   "notices": 2500,
-   "distinct_sol_numbers": 2389
+   "notices": 2685,
+   "distinct_sol_numbers": 2574
   },
   "civilian": {
-   "notices": 528,
-   "distinct_sol_numbers": 483
+   "notices": 526,
+   "distinct_sol_numbers": 481
   },
   "dod": {
-   "notices": 1972,
-   "distinct_sol_numbers": 1906
+   "notices": 2159,
+   "distinct_sol_numbers": 2093
   },
   "dod_department_label": "DEPT OF DEFENSE"
  },
@@ -57,8 +57,8 @@
   },
   {
    "department": "STATE, DEPARTMENT OF",
-   "distinct_sol_numbers": 32,
-   "notices": 35
+   "distinct_sol_numbers": 31,
+   "notices": 34
   },
   {
    "department": "AGRICULTURE, DEPARTMENT OF",
@@ -67,8 +67,8 @@
   },
   {
    "department": "HEALTH AND HUMAN SERVICES, DEPARTMENT OF",
-   "distinct_sol_numbers": 27,
-   "notices": 28
+   "distinct_sol_numbers": 26,
+   "notices": 27
   },
   {
    "department": "COMMERCE, DEPARTMENT OF",
@@ -82,21 +82,26 @@
   }
  ],
  "newest_day": {
-  "date": "2026-11-28",
-  "notices_all_types": 2,
+  "date": "2026-11-29",
+  "notices_all_types": 198,
   "by_type": {
+   "Combined Synopsis/Solicitation": 187,
+   "Sources Sought": 3,
+   "Solicitation": 3,
+   "Special Notice": 2,
+   "Award Notice": 1,
    "Justification": 1,
-   "Solicitation": 1
+   "Presolicitation": 1
   }
  },
  "store": {
   "first_day": "2026-11-12",
-  "days_finished": 17,
+  "days_finished": 18,
   "days_short": [],
-  "notices": 14258
+  "notices": 14456
  },
  "requests": {
-  "this_run": 2,
+  "this_run": 1,
   "per_run_cap": 6,
   "daily_limit": 10
  },
