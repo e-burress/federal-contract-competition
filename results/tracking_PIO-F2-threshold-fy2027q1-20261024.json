@@ -1,8 +1,8 @@
 {
  "forecast_id": "PIO-F2-threshold-fy2027q1-20261024",
- "as_of": "2026-12-02",
+ "as_of": "2026-12-03",
  "data_from": "2026-10-01",
- "data_to": "2026-12-01",
+ "data_to": "2026-12-02",
  "period": {
   "start": "2026-10-01",
   "end": "2026-12-31"
@@ -16,8 +16,8 @@
    "threshold": 350000,
    "so_far": 1.5433712146020315,
    "so_far_95ci": [
-    0.8526054811688148,
-    2.7659930577648204
+    0.846120573803053,
+    2.7750279891700558
    ],
    "forecast": 2.027,
    "interval80": [
@@ -31,8 +31,8 @@
    "threshold": 250000,
    "so_far": 1.7543416097003928,
    "so_far_95ci": [
-    1.2374747571698628,
-    2.6198147138171226
+    1.2708884999755148,
+    2.5910609828974107
    ],
    "forecast": 1.229,
    "interval80": [
@@ -60,16 +60,16 @@
  "download_verification": {
   "verified": true,
   "rule": "each file's CSV rows must be within max(5 rows, 0.05 percent) of USAspending's count (search/spending_by_transaction_count) for the same filters and dates",
-  "expected_rows": 57272,
-  "received_rows": 57267,
+  "expected_rows": 57271,
+  "received_rows": 57266,
   "windows": [
    {
     "window": "F2",
     "start": "2026-10-01",
-    "end": "2026-12-01",
+    "end": "2026-12-02",
     "file": "CIVILIAN__F2.zip",
-    "expected_rows": 57272,
-    "received_rows": 57267,
+    "expected_rows": 57271,
+    "received_rows": 57266,
     "verified": true
    }
   ]
