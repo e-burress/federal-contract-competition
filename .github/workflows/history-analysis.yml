@@ -1,5 +1,5 @@
 # Reruns the long-history analyses (single offers since FY2008, pile-ups under every dollar limit, the 2018 agency-by-agency
-# test, drivers, split-like clusters, post-award outcomes) from the public yearly tables in the release "history-v1",
+# test, drivers, split-like clusters, post-award outcomes) from the public yearly tables in the release named in config.toml,
 # then rebuilds the README numbers, the dashboard and the explorer, and commits the results.
 # It first checks that every yearly table was verified when it was downloaded (run.py get-history --require-verified) and
 # compares the settled years with USAspending's own totals (scripts/28_reconcile.py --strict); it stops if either check fails.

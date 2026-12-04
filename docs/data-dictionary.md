@@ -61,9 +61,11 @@ Base actions of civilian purchase orders and definitive contracts: the universe 
 
 The 110 civilian top-tier agencies requested, with USAspending's abbreviation and agency code.
 
-## History tables (release `history-v1`)
+## History tables (release `history-v2`)
 
 Built on GitHub by `.github/workflows/history.yml` (scripts `17_history_download.py` and `18_history_build.py`), one pair of files per fiscal year from FY2008, covering civilian agencies and the Department of Defense (every year is always built from both). Buying-office names, company names and raw company identifiers are left out, only to keep the tables small; contract numbers are kept, and every award is public on USAspending.gov. `python run.py history` downloads them into `data/history/processed/` and rebuilds the history results. Defense data are published 90 days late, so the latest Defense year is incomplete until its last quarter is out.
+
+`history-v2` is `history-v1` (downloaded November 10, 2026, published unchanged as a record) without the old copies of Defense actions that USAspending deleted afterwards: 42,170 actions of 2,275 contracts, $244.4 billion ([how they were found](download-integrity.md)). `base_actions` is identical; in `award_year` only the affected contracts differ. `old_copies_removed.parquet` lists every removed action (contract, modification, date, dollars, option values, action type, transaction number, fiscal year), so `history-v1` minus the list gives `history-v2`: `python -I scripts/18b_remove_old_copies.py --check FOLDER --v1 FOLDER` verifies it. `resent_awards.parquet` lists the contracts with clear old/new pairs (evidence used by the rule) and `cleaning_report.json` the numbers by year.
 
 **base_actions_FY<year>.parquet**: one row per award whose base action is dated in that fiscal year (purchase orders, definitive contracts and contract vehicles). Columns as in `base_awards_five.parquet`, with the original USAspending names (`awarding_agency_name`, `base_and_all_options_value`, `federal_action_obligation`, `base_and_exercised_options_value`, `period_of_performance_start_date`, `period_of_performance_potential_end_date`, ...), plus:
 
@@ -82,11 +84,11 @@ Built on GitHub by `.github/workflows/history.yml` (scripts `17_history_download
 | obligation_sum | Dollars obligated by those actions |
 | value_max, value_last | Per-action figures, not totals: the largest single change in base-and-all-options value in the year, and the change made by the year's last action |
 | exercised_last | The change in base-and-exercised-options value made by the year's last action |
-| value_sum, exercised_sum | Sums of the year's per-action changes in base-and-all-options value and in base-and-exercised-options value. Summed over the years up to t (from the base year), they give the award's potential and exercised value at the end of year t. Added in the second build of the tables; `history-v1` does not have them. |
+| value_sum, exercised_sum | Sums of the year's per-action changes in base-and-all-options value and in base-and-exercised-options value. Summed over the years up to t (from the base year), they give the award's potential and exercised value at the end of year t. Added in the second build of the tables (November 10, 2026); both releases have them. |
 | last_action_date | Date of the last action in the year |
 | n_options, n_scope_changes, n_terminations | Actions that exercised an option (FPDS action type G), changed the scope (B, D, L) or terminated the contract (E, F, X) |
 
-**history_FY<year>.json**: row counts and the files the year was built from.
+**history_FY<year>.json**: row counts and the files the year was built from; `old_copies_removed` says how many old copies the year leaves out, with the dollars and the totals before.
 
 ## Result files: who wins the awards (supplier base)
 
@@ -164,9 +166,11 @@ Built by `scripts/34_market_lookup.py` from the history tables (`python run.py m
 
 Built by `scripts/28_reconcile.py` (`python run.py reconcile`) from the history tables and USAspending's public search API. These files depend on the day they were made, so `python run.py verify` does not compare them.
 
-**reconciliation.csv**: one row per fiscal year and comparison. `sector` is `download_agencies` (USAspending filtered to the same top-tier agencies as our downloads: the like-for-like check) or `all_agencies` (no agency filter). Columns: `our_transactions`, `api_transactions`, `diff_transactions_pct` (ours minus theirs, in percent of theirs), `our_obligations`, `api_obligations`, `diff_obligations_pct`, `checked_utc`, `endpoint`.
+**reconciliation.csv**: one row per fiscal year and comparison. `sector` is `download_agencies` (USAspending filtered to the same top-tier agencies as our downloads: the like-for-like check) or `all_agencies` (no agency filter). Columns: `our_transactions`, `api_transactions`, `diff_transactions_pct` (ours minus theirs, in percent of theirs), `our_obligations`, `api_obligations`, `diff_obligations_pct`, `removed_old_copies_transactions` and `removed_old_copies_obligations` (the old copies of Defense actions the table leaves out; see [download integrity](download-integrity.md)), `checked_utc`, `endpoint`.
 
-**reconciliation_summary.json**: the years checked and not answered, the largest differences, `all_agencies_largest_transaction_gap_pct` (the largest share of a year's transactions held by awarding agencies that are not downloaded), the date of each yearly table, a plain-English `verdict` and the caveats.
+**reconciliation_2026-11-10.csv**: the same comparison on the day the tables were downloaded, when every year matched (kept as a record; its columns are those of the time).
+
+**reconciliation_summary.json**: the old copies removed (`old_copies_removed`) and the years whose difference they explain (`years_explained_by_old_copies`), the years checked and not answered, the largest differences, `all_agencies_largest_transaction_gap_pct` (the largest share of a year's transactions held by awarding agencies that are not downloaded), the date of each yearly table, a plain-English `verdict` and the caveats.
 
 ## Result files: SAM.gov notices, day by day
 

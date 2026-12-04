@@ -55,6 +55,7 @@ elif os.path.exists(os.path.join(ROOT, "config.local.toml")):
 PROCESSED = os.path.join(DATA, "processed")
 PUBLISHED = os.path.join(DATA, "published_results")
 SNAPSHOT = CONFIG["data"]["snapshot"]
+HISTORY_RELEASE = CONFIG["data"]["history_release"]        # the release that holds the yearly tables of the long history
 DATA_REPO = CONFIG["project"]["repository"]                # the published snapshot always comes from the original project
 CONTACT = os.environ.get("PIO_CONTACT") or CONFIG["contact"]["default"]
 
@@ -172,12 +173,21 @@ def get_snapshot():
     say("=== get-snapshot: done, every file matches its fingerprint")
 
 
+def same_file(dest, asset):
+    """True when dest already is this release file: the same size and, when the release lists one, the same SHA-256 (a file of an older
+    edition can have the same size)"""
+    if not os.path.exists(dest) or os.path.getsize(dest) != asset["size"]:
+        return False
+    digest = str(asset.get("digest") or "")
+    return sha256(dest) == digest[len("sha256:"):] if digest.startswith("sha256:") else True
+
+
 def get_history(require_verified=False):
-    """Download the yearly history tables (public release history-v1) into data/history/processed/.
+    """Download the yearly history tables (the public release named in config.toml) into data/history/processed/.
     With require_verified (python run.py get-history --require-verified, used by .github/workflows/history-analysis.yml) it stops
     with an error, listing the years, when any yearly table is not verified or carries no verification record."""
-    say("\n=== get-history: yearly tables of the long history (release history-v1)")
-    api = f"https://api.github.com/repos/{DATA_REPO}/releases/tags/history-v1"
+    say(f"\n=== get-history: yearly tables of the long history (release {HISTORY_RELEASE})")
+    api = f"https://api.github.com/repos/{DATA_REPO}/releases/tags/{HISTORY_RELEASE}"
     try:
         req = urllib.request.Request(api, headers={"User-Agent": f"federal-contract-competition/1.1 ({CONTACT})",
                                                    "Accept": "application/vnd.github+json"})
@@ -188,7 +198,7 @@ def get_history(require_verified=False):
     os.makedirs(out, exist_ok=True)
     for a in sorted(assets, key=lambda a: a["name"]):
         dest = os.path.join(out, a["name"])
-        if os.path.exists(dest) and os.path.getsize(dest) == a["size"]:
+        if same_file(dest, a):
             continue
         say(f"  {a['name']}: downloading ({a['size'] / 1e6:.0f} MB)")
         fetch(a["browser_download_url"], dest)

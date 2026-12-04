@@ -88,7 +88,9 @@ Two gates sit on top:
   - `python run.py get-history --require-verified` fails, listing the years, when any yearly table is marked not
     verified or carries no verification record. (Run by hand without the switch, `get-history` only prints messages.)
   - `28_reconcile.py --strict` compares each year with USAspending's like-for-like total today. A settled year (one
-    that ended more than 15 months before the check, `SETTLED_MONTHS`) fails if the two differ by more than 0.5 percent.
+    that ended more than 15 months before the check, `SETTLED_MONTHS`) fails if the two differ by more than 0.5 percent,
+    unless the year has old copies removed and USAspending's total lies between our cleaned total and our total with the copies
+    (see *Old copies of Defense actions* below).
     A more recent year keeps growing at USAspending after our download by itself (Defense data come 90 days late,
     and agencies report late and correct for months), so it fails only if our count is above USAspending's by more
     than 0.5 percent. A lower count is reported as expected growth. Recent years are protected by the verification
@@ -114,3 +116,93 @@ Two gates sit on top:
   month by month) and half a minute to build. Afterwards it matched USAspending's total to the transaction.
 - If a script says NOT VERIFIED or REJECTED, nothing unchecked was used. Run the same command again later.
 - Never publish a year whose `history_FY<year>.json` does not say `"verified": true`.
+
+
+## Old copies of Defense actions (November 2026)
+
+This is a second problem, unrelated to the cut-off files above. It concerns the Defense part of the long history only. Civilian
+tables, the daily table, the snapshot and the sealed forecasts are not affected.
+
+### What happened
+
+A Defense contract action can be reported again under a new transaction number. The old record should then disappear. USAspending runs a daily
+job for this: it reads the list of records deleted upstream and removes them. The job looked at each record number with Python's
+`isnumeric()`, and a number written with a decimal point ("123.0") is not numeric to that test. Such record numbers were skipped. So the
+old record stayed next to its replacement, and one action was counted twice: in USAspending's totals, in its downloads, and in our tables.
+
+USAspending fixed the job in production on November 10, 2026 at 20:53 UTC
+([their change 4859](https://github.com/fedspendingtransparency/usaspending-api/pull/4859) and
+[4862](https://github.com/fedspendingtransparency/usaspending-api/pull/4862)). Our yearly tables were downloaded that morning and matched
+USAspending's totals at 18:06 UTC, before the fix ([the record of that check](../results/reconciliation_2026-11-10.csv)).
+So the tables of release `history-v1` hold the old copies. In the following days USAspending deleted them, its totals fell below ours, and the
+weekly check (`28_reconcile.py --strict`) failed on November 15, 22 and 29. The cause was found on November 28.
+
+### How an old copy is recognised
+
+`scripts/old_copies.py` holds the rule. The candidates are actions of the same contract, modification, date, dollars and option values that have
+different transaction numbers. The replacement's dollar values were printed by a computer program ("0.0"); the old record's have two
+decimals ("0.00"). When the values print the same both ways, the old one is known only if the same contract shows a clear pair elsewhere in
+its history (a contract's actions were re-sent together); then the company id decides before April 2022, and after that the number of identical
+actions does. Contracts can have genuinely identical actions. So a removed action always leaves its replacement, and the rule never goes by
+equality alone.
+
+### How the rule was checked
+
+On November 28 and December 1, 2026 we downloaded nine weeks of Defense actions again, one from each of nine years, and compared each with our
+November 10 file row by row. A row counts as deleted when it is no longer in today's download.
+
+| Week | Our rows | Deleted by USAspending since November 10 | Removed by the rule | Their dollars |
+|---|---|---|---|---|
+| September 22–28, 2008 | 27,480 | 13 | 13 | $2.12 billion |
+| December 20–26, 2010 | 9,094 | 15 | 15 | $261.3 million |
+| December 23–29, 2013 | 5,791 | 15 | 15 | $1.51 billion |
+| December 14–20, 2015 | 16,047 | 56 | 56 | $1.74 billion |
+| December 25–31, 2018 | 7,281 | 24 | 24 | $171.4 million |
+| July 19–25, 2021 | 12,186 | 49 | 49 | $4.94 billion |
+| April 17–23, 2023 | 12,161 | 57 | 57 | $2.30 billion |
+| June 24–30, 2024 | 13,537 | 115 | 113 | $3.10 billion |
+| April 6–12, 2026 | 10,296 | 74 | 72 | $4.87 billion |
+| **All nine** | 113,873 | **418** | **414** | **$21.0 billion** |
+
+- Every deleted row has a replacement (same contract, modification, date and dollars) that is still there. Nothing else disappeared.
+- The rule removed **414** of the 418 deleted rows and **none** that USAspending kept. The 4 it missed ($2.4 million of $21.0 billion) are
+  kept in our tables: the rule leaves a row in when it is not sure.
+- Our November 10 rows without the removed ones equal today's download exactly in seven of the nine weeks (rows and dollars). In the other two (June 2024, April 2026) they
+  differ by the two missed rows in each, and by actions reported since: 1 in the first and 17 in the second.
+
+### What changed: release history-v2
+
+| | history-v1 | history-v2 |
+|---|---|---|
+| Downloaded | November 10, 2026 | the same files |
+| Old copies left out | none | 42,170 actions of 2,275 contracts, $244.4 billion, FY2008–FY2026 |
+| `base_actions` (one row per contract) | | identical, byte for byte |
+| `award_year` (totals by contract and year) | 17,918,661 rows | 7,959 rows recomputed (the affected contracts); the other 17,910,702 are identical |
+
+- The actions removed are listed, with their dollars, in `old_copies_removed.parquet` in the release. Each year's `history_FY<year>.json` says how many
+  (`old_copies_removed`).
+- The removed actions are 1.3 to 10.4 percent of a year's Defense dollars (least in FY2009, most in FY2021). 49 percent of the dollars sit in 20 contracts.
+- `history-v1` stays published unchanged, as the record of what USAspending delivered on November 10.
+- Findings that use one row per contract (single-offer shares, dollar limits, the 2018 change, the market and supplier tables, the forecast model) use
+  `base_actions`, so their inputs are unchanged. The finding on what happens after award (24_outcomes.py) uses `award_year`.
+
+### What is not settled
+
+USAspending's cleanup is not finished. Its database, which its downloads come from, is clean. Its search index still counts part of the old
+copies (checked December 1, 2026; for the week of July 19–25, 2021 its search total is $11.85 billion and its download $6.91 billion).
+Its search totals are what our check compares with, so a clean table sits below them. Until they agree, a settled year also passes the strict check
+when USAspending's total lies between our cleaned total and our total with the copies: the only difference is copies that its search still
+counts. A total below our cleaned one, or above our total with the copies, still fails. Because the two sources disagree, a fresh
+download of an old Defense month is now rejected by the row-count check above (it can be up to 0.4 percent short of the count), so the
+tables cannot be rebuilt from scratch today.
+
+### Check it yourself
+
+Every step but the removal itself can be checked by anyone: download the two releases (`history-v1` and `history-v2`) into two folders and run
+
+```
+python -I scripts/18b_remove_old_copies.py --check history-v2 --v1 history-v1
+```
+
+It verifies that history-v2 equals history-v1 minus the removed actions, contract by contract, and that nothing else changed. The removal itself
+needs the raw downloads of November 10, which were kept where the tables were built.

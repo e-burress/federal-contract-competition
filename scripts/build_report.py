@@ -1507,11 +1507,55 @@ def m_daily():
 
 
 # -- the completeness check against USAspending's own totals (28_reconcile.py)
-def reconcile_text():
+NOV10_RECORD = "reconciliation_2026-11-10.csv"            # the same comparison on the day the tables were downloaded (kept as a record)
+
+
+def nov10_largest():
+    """the largest difference, in percent, of the like-for-like rows in the November 10, 2026 record (transactions or dollars), or None"""
+    got = [abs(v) for r in opt_rows(NOV10_RECORD) or [] if r.get("sector") == "download_agencies"
+           for v in (fl(r.get("diff_transactions_pct")), fl(r.get("diff_obligations_pct"))) if v is not None]
+    return max(got) if got else None
+
+
+def cleaned_reconcile_text(s, years, res="", docs="docs/"):
+    """the check's text for the tables without the old copies (release history-v2): the match on the day of the download, the old copies left
+    out, and where USAspending's search totals stand today; None when the summary has no old copies or no record of November 10"""
+    old = s.get("old_copies_removed") or {}
+    largest = nov10_largest()
+    if not old.get("transactions") or largest is None:
+        return None
+    flagged, explained = s.get("years_above_threshold") or [], s.get("years_explained_by_old_copies") or []
+    below = [-v for d in s.get("largest_differences") or [] if d.get("fy") in explained   # only years the old copies explain (not late data)
+             for v in (fl(d.get("diff_transactions_pct")), fl(d.get("diff_obligations_pct"))) if v is not None and v < 0]
+    when = str(s.get("checked_utc") or "")[:10]
+    txt = (f"`28_reconcile.py` compares our yearly transaction counts and dollars with USAspending's own totals. On November 10, 2026, when the "
+           f"tables were downloaded, {fy_text(years)} agreed with them to within {num(largest, 4)} percent "
+           f"([record]({res}{NOV10_RECORD})). That evening USAspending fixed a bug that had kept old copies of some Defense contract actions in "
+           f"its data, and it has been deleting them since. The tables published as `{CONFIG['data']['history_release']}` leave out "
+           f"{int(old['transactions']):,} such copies (${old['dollars'] / 1e9:.1f} billion over {old['years']} years; "
+           f"[how they were found]({docs}download-integrity.md)).")
+    if below and flagged:
+        years_text = "the one year that differs" if len(flagged) == 1 else f"each of the {len(flagged)} years that differ"
+        txt += (f" USAspending's search totals still count part of them: on {long_date(when)} our dollars were up to {num(max(below), 1)} percent below "
+                "its total" + (f", and in {years_text} by more than one percent its total lay between ours without the copies and ours with them."
+                               if set(flagged) == set(explained) else "."))
+    return txt
+
+
+def reconcile_text(res="", docs="docs/"):
     s = opt_json("reconciliation_summary.json")
     years = s.get("years_checked") if isinstance(s, dict) else None
     if not years:
         return None
+    cleaned = cleaned_reconcile_text(s, years, res, docs)
+    if cleaned:
+        gap = fl(s.get("all_agencies_largest_transaction_gap_pct"))
+        if gap is not None:
+            cleaned += (f" Awarding agencies missing from USAspending's top-tier agency list are not downloaded; they hold at most "
+                        f"{num(abs(gap), 2)} percent of a year's transactions.")
+        if s.get("years_not_answered"):
+            cleaned += f" USAspending did not answer for {fy_text(s['years_not_answered'])}."
+        return cleaned
     diffs = [abs(v) for d in s.get("largest_differences") or [] for v in (fl(d.get("diff_transactions_pct")), fl(d.get("diff_obligations_pct")))
              if v is not None]
     gap = fl(s.get("all_agencies_largest_transaction_gap_pct"))
@@ -1527,14 +1571,14 @@ def reconcile_text():
 
 
 def r_reconcile():
-    t = reconcile_text()
+    t = reconcile_text("results/", "docs/")
     if t is None:
         return "**Completeness check.** *Not yet available:* `python run.py reconcile` runs it."
     return f"**Completeness check.** {t} Full table: [`results/reconciliation.csv`](results/reconciliation.csv)."
 
 
 def m_reconcile():
-    t = reconcile_text()
+    t = reconcile_text("../results/", "")
     return t if t is not None else "*Not yet available:* `python run.py reconcile` runs it."
 
 

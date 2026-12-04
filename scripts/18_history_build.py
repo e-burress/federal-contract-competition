@@ -115,6 +115,50 @@ def read_zip(path):
     return df.drop_duplicates("contract_transaction_unique_key") if len(df) else df
 
 
+def prepare(tx):
+    """dates and dollars of one file's transactions parsed (in place); 18b_remove_old_copies.py uses the same functions"""
+    tx["action_date"] = pd.to_datetime(tx["action_date"], errors="coerce")
+    for c in ("federal_action_obligation", "base_and_all_options_value", "base_and_exercised_options_value"):
+        tx[c] = pd.to_numeric(tx[c], errors="coerce")
+    return tx
+
+
+def base_rows(tx):
+    """the base actions of one file (one per award: the earliest modification 0), with the vendor codes"""
+    b = tx[tx["modification_number"].isin(["0", "00", "000", ""])]
+    b = b.sort_values("action_date").drop_duplicates("contract_award_unique_key")
+    keep = [c for c in BASE_COLS if c in b.columns]
+    return pd.concat([b[keep], vendor_columns(b)], axis=1)
+
+
+def file_totals(tx):
+    """per-award totals of every action in one file (tx as returned by prepare)"""
+    tx = tx.sort_values(["contract_award_unique_key", "action_date"])
+    a = tx["action_type_code"]
+    tx["is_option"], tx["is_scope"], tx["is_term"] = a.isin(OPTION), a.isin(SCOPE), a.isin(TERMINATION)
+    g = tx.groupby("contract_award_unique_key", sort=False)
+    return pd.DataFrame({
+        "n_tx": g.size(), "obligation_sum": g["federal_action_obligation"].sum(),
+        "value_max": g["base_and_all_options_value"].max(), "value_last": g["base_and_all_options_value"].last(),
+        "exercised_last": g["base_and_exercised_options_value"].last(), "last_action_date": g["action_date"].max(),
+        "n_options": g["is_option"].sum(), "n_scope_changes": g["is_scope"].sum(), "n_terminations": g["is_term"].sum(),
+        # each action's value is a change, so the sums are the year's net change (for the base year: the initial value too)
+        "value_sum": g["base_and_all_options_value"].sum(), "exercised_sum": g["base_and_exercised_options_value"].sum()})
+
+
+def combine_totals(parts, fy):
+    """the award_year rows: one per award, its per-file totals (file_totals) combined across the year's files"""
+    allp = pd.concat(parts).reset_index().rename(columns={"index": "contract_award_unique_key"})
+    allp = allp.sort_values("last_action_date")
+    g = allp.groupby("contract_award_unique_key", sort=False)
+    ay = pd.DataFrame({
+        "n_tx": g["n_tx"].sum(), "obligation_sum": g["obligation_sum"].sum(), "value_max": g["value_max"].max(),
+        "value_last": g["value_last"].last(), "exercised_last": g["exercised_last"].last(), "last_action_date": g["last_action_date"].max(),
+        "n_options": g["n_options"].sum(), "n_scope_changes": g["n_scope_changes"].sum(), "n_terminations": g["n_terminations"].sum(),
+        "value_sum": g["value_sum"].sum(), "exercised_sum": g["exercised_sum"].sum()})
+    return ay.reset_index().assign(fy=fy)
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -136,27 +180,9 @@ def main():
         if not len(tx):
             continue
         n_rows += len(tx)
-        tx["action_date"] = pd.to_datetime(tx["action_date"], errors="coerce")
-        for c in ("federal_action_obligation", "base_and_all_options_value", "base_and_exercised_options_value"):
-            tx[c] = pd.to_numeric(tx[c], errors="coerce")
-        # base actions of this file (one per award: the earliest modification 0)
-        b = tx[tx["modification_number"].isin(["0", "00", "000", ""])]
-        b = b.sort_values("action_date").drop_duplicates("contract_award_unique_key")
-        keep = [c for c in BASE_COLS if c in b.columns]
-        b = pd.concat([b[keep], vendor_columns(b)], axis=1)
-        bases.append(b)
-        # per-award totals of every action in this file
-        tx = tx.sort_values(["contract_award_unique_key", "action_date"])
-        a = tx["action_type_code"]
-        tx["is_option"], tx["is_scope"], tx["is_term"] = a.isin(OPTION), a.isin(SCOPE), a.isin(TERMINATION)
-        g = tx.groupby("contract_award_unique_key", sort=False)
-        parts.append(pd.DataFrame({
-            "n_tx": g.size(), "obligation_sum": g["federal_action_obligation"].sum(),
-            "value_max": g["base_and_all_options_value"].max(), "value_last": g["base_and_all_options_value"].last(),
-            "exercised_last": g["base_and_exercised_options_value"].last(), "last_action_date": g["action_date"].max(),
-            "n_options": g["is_option"].sum(), "n_scope_changes": g["is_scope"].sum(), "n_terminations": g["is_term"].sum(),
-            # each action's value is a change, so the sums are the year's net change (for the base year: the initial value too)
-            "value_sum": g["base_and_all_options_value"].sum(), "exercised_sum": g["base_and_exercised_options_value"].sum()}))
+        prepare(tx)
+        bases.append(base_rows(tx))
+        parts.append(file_totals(tx))
         print(f"  {os.path.basename(p)}: {len(tx):,} transactions", flush=True)
 
     base = pd.concat(bases, ignore_index=True).sort_values("action_date").drop_duplicates("contract_award_unique_key")
@@ -175,15 +201,7 @@ def main():
         if c in base.columns:
             base[c] = base[c].astype("category")
     # awards split across files (windows): combine their per-file totals
-    allp = pd.concat(parts).reset_index().rename(columns={"index": "contract_award_unique_key"})
-    allp = allp.sort_values("last_action_date")
-    g = allp.groupby("contract_award_unique_key", sort=False)
-    ay = pd.DataFrame({
-        "n_tx": g["n_tx"].sum(), "obligation_sum": g["obligation_sum"].sum(), "value_max": g["value_max"].max(),
-        "value_last": g["value_last"].last(), "exercised_last": g["exercised_last"].last(), "last_action_date": g["last_action_date"].max(),
-        "n_options": g["n_options"].sum(), "n_scope_changes": g["n_scope_changes"].sum(), "n_terminations": g["n_terminations"].sum(),
-        "value_sum": g["value_sum"].sum(), "exercised_sum": g["exercised_sum"].sum()})
-    ay = ay.reset_index().assign(fy=fy)
+    ay = combine_totals(parts, fy)
 
     counts = {"fiscal_year": fy, "transactions": int(n_rows), "base_actions": int(len(base)), "defense_base_actions": int(base.is_dod.sum()),
               "competed": int(base.competed.sum()), "eval_set": int(base.eval_set.sum()), "single": int((base.eval_set & base.single).sum()),
@@ -207,7 +225,7 @@ def main():
 
 
 def write_json(obj, path):
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:              # the same bytes on every computer
         json.dump(obj, f, indent=1)
 
 

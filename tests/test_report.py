@@ -272,6 +272,35 @@ class ReportBlocks(unittest.TestCase):
         self.assertIn("21.5% (95% interval 21.3–21.7%) against 26.3% (26.2–26.4%)", su)
         self.assertIn("| FY2013 | 900 | 800 | 35.0% |", self.render("m-supplier-base"))
 
+    def test_reconcile_text_for_the_cleaned_tables(self):
+        """the tables without the old copies (release history-v2): the match on November 10, the copies left out, today's gap"""
+        synthetic(self.tmp.name)
+        write_json(os.path.join(br.RESULTS, "reconciliation_summary.json"), {
+            "checked_utc": "2026-12-01T10:00:00Z", "years_checked": [2008, 2009, 2010], "years_not_answered": [],
+            "largest_differences": [{"fy": 2009, "diff_transactions_pct": -0.1, "diff_obligations_pct": -4.6}],
+            "years_above_threshold": [2009], "years_explained_by_old_copies": [2009],
+            "old_copies_removed": {"years": 3, "transactions": 42393, "dollars": 244500000000.0},
+            "all_agencies_largest_transaction_gap_pct": 0.29})
+        write_csv(os.path.join(br.RESULTS, br.NOV10_RECORD), [
+            {"fy": 2008, "sector": "download_agencies", "diff_transactions_pct": 0.0, "diff_obligations_pct": -0.0},
+            {"fy": 2010, "sector": "download_agencies", "diff_transactions_pct": -0.0006, "diff_obligations_pct": 0.0},
+            {"fy": 2010, "sector": "all_agencies", "diff_transactions_pct": -0.9, "diff_obligations_pct": -0.9}])
+        br.clear_caches()
+        t = self.render("reconcile")
+        self.assertIn("agreed with them to within 0.0006 percent", t)
+        self.assertIn("(results/reconciliation_2026-11-10.csv)", t)
+        self.assertIn("`history-v2` leave out 42,393 such copies ($244.5 billion over 3 years", t)
+        self.assertIn("(docs/download-integrity.md)", t)
+        self.assertIn("on December 1, 2026 our dollars were up to 4.6 percent below its total", t)
+        self.assertIn("and in the one year that differs by more than one percent its total lay between ours without the copies and ours with them", t)
+        self.assertIn("hold at most 0.29 percent", t)
+        m = self.render("m-reconcile")
+        self.assertIn("(../results/reconciliation_2026-11-10.csv)", m)
+        self.assertIn("(download-integrity.md)", m)
+        os.remove(os.path.join(br.RESULTS, br.NOV10_RECORD))            # no record of November 10: the ordinary sentence
+        br.clear_caches()
+        self.assertIn("(3 years checked)", self.render("reconcile"))
+
     def test_no_component_below_agency_is_named(self):
         """published text names nothing below agency level (no GSA component or division)"""
         tot = [dict(scope=sc, n_agencies=40, n_eval=ne, k_single=int(ne * 0.25), share=0.25, median_award_value=mv)

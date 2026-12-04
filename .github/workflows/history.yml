@@ -1,5 +1,7 @@
 # Builds the long history (FY2008 onward; civilian agencies and the Department of Defense) on GitHub's computers, one job per fiscal year,
-# and publishes the compact yearly tables (scripts/18_history_build.py) as assets of the public release "history-v1".
+# and publishes the compact yearly tables (scripts/18_history_build.py) as assets of the public release named in config.toml
+# ([data] history_release; now "history-v2").  "history-v1" is the record of the download of November 10, 2026 and is never changed.
+# A year rebuilt by this robot replaces that year's files in the current release, from a fresh download (no old copies to remove).
 # Start it from the Actions tab ("Run workflow"). Each year takes up to an hour, mostly waiting on USAspending; rerunning a year replaces its files.
 # Every year is always built from both sectors (civilian and Defense). For a one-sector download on your own computer, use
 # python -I scripts/17_history_download.py FY civilian (or defense); never publish a year built that way.
@@ -18,7 +20,7 @@ on:
         required: true
 
 permissions:
-  contents: write            # publish the yearly tables to the history-v1 release
+  contents: write            # publish the yearly tables to the release named in config.toml
 
 concurrency:
   group: history-backfill
@@ -67,10 +69,12 @@ jobs:
       - name: Build the yearly tables
         run: python -I scripts/18_history_build.py ${{ matrix.fy }} --require-verified
 
-      - name: Publish to the history-v1 release
+      - name: Publish to the history release named in config.toml
         run: |
+          RELEASE="$(python -c "import tomllib; print(tomllib.load(open('config.toml', 'rb'))['data']['history_release'])")"
+          case "$RELEASE" in history-v1) echo "history-v1 is the record of November 10, 2026 and is never changed"; exit 1;; esac
           # second gate: never upload a year whose history_FY<fy>.json does not say verified: true
           python -I -c "import json, sys; d = json.load(open('data/history/processed/history_FY${{ matrix.fy }}.json', encoding='utf-8')); sys.exit(0 if d.get('verified') is True else 'FY${{ matrix.fy }} is not verified: not published')"
-          gh release view history-v1 > /dev/null 2>&1 || gh release create history-v1 --title "History tables" \
+          gh release view "$RELEASE" > /dev/null 2>&1 || gh release create "$RELEASE" --title "History tables" \
             --notes "Yearly tables for the long history (FY2008 onward, civilian agencies and the Department of Defense), built by .github/workflows/history.yml. Office names and raw company identifiers are left out only to keep the tables small and focused. vendor_id is a short code derived from the company's public identifier, so the same company can be followed across awards; it is not anonymous. Contract numbers are kept, and every award is public on USAspending.gov. See docs/data-dictionary.md." || true
-          gh release upload history-v1 data/history/processed/*FY${{ matrix.fy }}* --clobber
+          gh release upload "$RELEASE" data/history/processed/*FY${{ matrix.fy }}* --clobber

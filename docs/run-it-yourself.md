@@ -118,7 +118,7 @@ Some steps worth knowing by name:
 | Step | What it does |
 |---|---|
 | `brief` | Rebuilds the one-page brief, `docs/brief.html`. Part of `quick`, `all`, `daily` and `history`. |
-| `reconcile` | Compares our yearly transaction counts and dollars with USAspending's own totals. Needs the history tables and the internet. Part of `history`. Writes `results/reconciliation.csv` and `results/reconciliation_summary.json`. |
+| `reconcile` | Compares our yearly transaction counts and dollars with USAspending's own totals (a year with old copies of Defense actions removed also passes when USAspending's total lies between ours without and with them; see [`download-integrity.md`](download-integrity.md)). Needs the history tables and the internet. Part of `history`. Writes `results/reconciliation.csv` and `results/reconciliation_summary.json`. |
 | `daily-forecast` | Forecasts the day's new open solicitations and seals the batch (the batch stays private, its fingerprint goes to `forecasts/daily/`). Needs the private model file, so it is in no pipeline. Use `--dry-run` to write nothing public. See [`daily-forecasts.md`](daily-forecasts.md). |
 | `score-daily` | Scores the sealed daily forecasts once the awards appear and writes the totals to `results/daily_forecast_scores.json`. Needs the private batch files, so it is in no pipeline. |
 

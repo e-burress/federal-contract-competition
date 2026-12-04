@@ -27,6 +27,9 @@ five_departments = [
 # Public GitHub release with the processed tables behind the published results (python run.py quick downloads it).
 snapshot = "data-2026-11-09"
 snapshot_files = ["base_awards_five.parquet", "base_awards_civilian.parquet", "threshold_base_actions.parquet"]
+# Public GitHub release with the yearly tables of the long history (python run.py history downloads it). history-v1 is the first edition,
+# downloaded November 10, 2026, and is kept unchanged; history-v2 leaves out the old copies of Defense actions (docs/download-integrity.md).
+history_release = "history-v2"
 
 # Sealed forecasts. They are never re-created: the files and their SHA-256 fingerprints are in forecasts/.
 [forecasts.F1]

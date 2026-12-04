@@ -26,6 +26,12 @@ is reported as expected growth since the download.  Recent years are protected b
 (python run.py get-history --require-verified).  The weekly robot (.github/workflows/history-analysis.yml) runs both first, so it
 never commits results built from incomplete yearly tables.  Without --strict the script always exits with code 0, as before.
 
+Old copies (docs/download-integrity.md): the tables of release history-v2 leave out old copies of re-sent Defense actions that
+USAspending deleted after the download of November 10, 2026; history_FY<fy>.json says how many ("old_copies_removed").  USAspending's
+search totals, which this script compares with, still count part of those copies, so a settled year also passes when USAspending's total
+lies between our cleaned total and our total with the copies (both for transactions and for dollars): the only difference is copies that
+its search has not dropped yet.  That band closes by itself as USAspending finishes.
+
 Usage:  python -I scripts/28_reconcile.py [FY ...] [--strict]       (default: every year present)
 Output: results/reconciliation.csv, results/reconciliation_summary.json
 """
@@ -46,7 +52,7 @@ API = "https://api.usaspending.gov/api/v2"
 AWARD_TYPES = ["B", "D", "IDV_A", "IDV_B", "IDV_B_A", "IDV_B_B", "IDV_B_C", "IDV_C", "IDV_D", "IDV_E"]   # as in 01_download_usaspending.py
 ENDPOINT = "search/spending_by_transaction_count + search/spending_over_time"
 COLUMNS = ["fy", "sector", "our_transactions", "api_transactions", "diff_transactions_pct", "our_obligations", "api_obligations",
-           "diff_obligations_pct", "checked_utc", "endpoint"]
+           "diff_obligations_pct", "removed_old_copies_transactions", "removed_old_copies_obligations", "checked_utc", "endpoint"]
 FLAG_PCT = 1.0
 STRICT_PCT = 0.5             # --strict fails above this difference (a cut-off download makes years 3 to 31 percent short)
 SETTLED_MONTHS = 15          # a year is held to STRICT_PCT only when it ended more than this many months before the check: Defense
@@ -114,14 +120,25 @@ def our_totals(processed, fy):
     """our numbers for one year: transactions and dollars from award_year (two columns only), the json count, the table's file date"""
     import pandas as pd
     t = pd.read_parquet(os.path.join(processed, f"award_year_FY{fy}.parquet"), columns=["n_tx", "obligation_sum"])
-    out = {"transactions": int(t["n_tx"].sum()), "obligations": float(t["obligation_sum"].sum()), "json_transactions": None, "downloaded": None}
+    out = {"transactions": int(t["n_tx"].sum()), "obligations": float(t["obligation_sum"].sum()), "json_transactions": None, "downloaded": None,
+           "removed_transactions": 0, "removed_obligations": 0.0, "record_problem": None}
     jp = os.path.join(processed, f"history_FY{fy}.json")
     if os.path.exists(jp):
         try:
-            out["json_transactions"] = int(json.load(open(jp, encoding="utf-8")).get("transactions"))
+            with open(jp, encoding="utf-8") as f:
+                d = json.load(f)
+            out["json_transactions"] = int(d.get("transactions"))
         except Exception:
-            pass
+            d = {}
         out["downloaded"] = time.strftime("%Y-%m-%d", time.gmtime(os.path.getmtime(jp)))
+        removed = d.get("old_copies_removed") if isinstance(d, dict) else None
+        if isinstance(removed, dict):
+            out["removed_transactions"], out["removed_obligations"] = int(removed.get("rows") or 0), float(removed.get("dollars") or 0.0)
+            before_tx, before_dollars = removed.get("transactions_before"), removed.get("dollars_before")
+            if before_tx is not None and out["transactions"] + out["removed_transactions"] != int(before_tx):
+                out["record_problem"] = "the record of the removed old copies does not add up (transactions)"
+            elif before_dollars is not None and abs(out["obligations"] + out["removed_obligations"] - float(before_dollars)) > 1.0:
+                out["record_problem"] = "the record of the removed old copies does not add up (dollars)"
     return out
 
 
@@ -131,11 +148,29 @@ def reconcile_year(fy, ours, theirs, now, sector="download_agencies"):
     return {"fy": fy, "sector": sector, "our_transactions": ours["transactions"], "api_transactions": th.get("transactions"),
             "diff_transactions_pct": pct_diff(ours["transactions"], th.get("transactions")),
             "our_obligations": round(ours["obligations"], 2), "api_obligations": None if th.get("obligations") is None else round(th["obligations"], 2),
-            "diff_obligations_pct": pct_diff(ours["obligations"], th.get("obligations")), "checked_utc": now, "endpoint": ENDPOINT}
+            "diff_obligations_pct": pct_diff(ours["obligations"], th.get("obligations")),
+            "removed_old_copies_transactions": int(ours.get("removed_transactions") or 0),
+            "removed_old_copies_obligations": round(ours.get("removed_obligations") or 0.0, 2), "checked_utc": now, "endpoint": ENDPOINT,
+            "record_problem": ours.get("record_problem")}
 
 
 def worst_pct(r):
     return max(abs(r["diff_transactions_pct"] or 0), abs(r["diff_obligations_pct"] or 0))
+
+
+def between_cleaned_and_raw(r, limit=STRICT_PCT):
+    """True when USAspending's totals (transactions and dollars) lie between our cleaned totals and our totals with the removed old copies,
+    give or take `limit` percent of USAspending's: then the only difference is old copies that its search still counts. False when no old
+    copies were removed for the year, or when USAspending did not answer."""
+    removed_tx, removed_ob = r.get("removed_old_copies_transactions") or 0, r.get("removed_old_copies_obligations") or 0.0
+    if not removed_tx or r["api_transactions"] is None or r["api_obligations"] is None:
+        return False
+
+    def inside(ours, removed, theirs):
+        low, high = sorted((ours, ours + removed))
+        slack = abs(theirs) * limit / 100
+        return low - slack <= theirs <= high + slack
+    return inside(r["our_transactions"], removed_tx, r["api_transactions"]) and inside(r["our_obligations"], removed_ob, r["api_obligations"])
 
 
 def summarize(rows, details, errors, now):
@@ -145,7 +180,13 @@ def summarize(rows, details, errors, now):
     wide = [r for r in wide_rows if r["api_transactions"] is not None]
     big = sorted(checked, key=lambda r: -worst_pct(r))[:5]
     flagged = [r["fy"] for r in checked if worst_pct(r) > FLAG_PCT]
-    wide_worst = max([abs(r["diff_transactions_pct"] or 0) for r in wide] or [0])
+    explained = [r["fy"] for r in checked if r["fy"] in flagged and between_cleaned_and_raw(r)]
+    removed = [r for r in main_rows if r.get("removed_old_copies_transactions")]
+    # the share of a year's transactions held by agencies that are not downloaded, from USAspending's own two totals
+    by_fy = {r["fy"]: r for r in main_rows if r["api_transactions"] is not None}
+    gaps = [(w["api_transactions"] - by_fy[w["fy"]]["api_transactions"]) / w["api_transactions"] * 100
+            for w in wide if w["fy"] in by_fy and w["api_transactions"]]
+    wide_worst = round(max([abs(g) for g in gaps] or [0]), 4)
     if not main_rows:
         verdict = "No yearly tables were found, so nothing was checked."
     elif not checked:
@@ -154,13 +195,19 @@ def summarize(rows, details, errors, now):
         worst = max(worst_pct(r) for r in checked)
         verdict = (f"{len(checked)} of {len(main_rows)} fiscal years were compared with USAspending's own totals for the agencies our downloads ask for. "
                    + (f"Every year is within {FLAG_PCT:.0f} percent (largest difference {worst:.2f} percent). " if not flagged else
-                      f"Years above {FLAG_PCT:.0f} percent: {', '.join('FY' + str(y) for y in flagged)}; see the caveats. ")
-                   + (f"Counting every awarding agency, including ones missing from USAspending's top-tier list, our transaction counts are up to "
-                      f"{wide_worst:.2f} percent lower. " if wide else "")
+                      f"Years above {FLAG_PCT:.0f} percent: {', '.join('FY' + str(y) for y in flagged)}"
+                      + ("; in each of them USAspending's total lies between our cleaned total and our total with the old copies of Defense actions "
+                         "that our tables leave out and its search still counts. " if len(explained) == len(flagged) else
+                         f"; of these, {', '.join('FY' + str(y) for y in explained)} are explained by old copies (see the caveats). " if explained else
+                         "; see the caveats. "))
+                   + (f"Agencies missing from USAspending's top-tier list hold up to {wide_worst:.2f} percent of a year's transactions. " if wide else "")
                    + "Small differences are expected because USAspending changes its records every day after our download.")
     return {"checked_utc": now, "years_present": [r["fy"] for r in main_rows], "years_checked": [r["fy"] for r in checked],
             "years_not_answered": [r["fy"] for r in main_rows if r["api_transactions"] is None], "flag_threshold_pct": FLAG_PCT,
             "years_above_threshold": flagged,
+            "years_explained_by_old_copies": explained,
+            "old_copies_removed": ({"years": len(removed), "transactions": int(sum(r["removed_old_copies_transactions"] for r in removed)),
+                                    "dollars": round(sum(r["removed_old_copies_obligations"] for r in removed), 2)} if removed else None),
             "largest_differences": [{k: r[k] for k in ("fy", "diff_transactions_pct", "diff_obligations_pct")} for r in big],
             "all_agencies_largest_transaction_gap_pct": wide_worst if wide else None,
             "all_agencies_by_year": {str(r["fy"]): {"diff_transactions_pct": r["diff_transactions_pct"], "diff_obligations_pct": r["diff_obligations_pct"]}
@@ -174,6 +221,8 @@ def summarize(rows, details, errors, now):
                         "Sector all_agencies = no agency filter; the gap there is transactions of awarding agencies that are not on USAspending's top-tier reference list, which our downloads never ask for.",
                         "USAspending updates daily and Defense data are published 90 days late; our files have the date shown in table_file_date_by_year.",
                         "Our tables drop repeated transaction keys within a file; the API count is of its own current records.",
+                        "Old copies of re-sent Defense actions that USAspending deleted after our download are left out of our tables (docs/download-integrity.md); "
+                        "its search still counts part of them, so our totals can be lower than its total by up to the amount removed (years_explained_by_old_copies).",
                         "The API's dollars are the sum of obligations by the fiscal year of the action date, for the same award types."]}
 
 
@@ -213,7 +262,7 @@ def run(fetch=fetch_api, processed=None, results_dir=None, years=None, pause=PAU
         errors.append("the API did not answer twice in a row; the remaining years were not asked")
     os.makedirs(results_dir, exist_ok=True)
     with open(os.path.join(results_dir, "reconciliation.csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNS)
+        w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
     summary = summarize(rows, details, errors, now)
@@ -241,8 +290,14 @@ def strict_problems(rows, limit=STRICT_PCT, today=None, notes=None):
     for r in main_rows:
         if r["api_transactions"] is None or r["api_obligations"] is None:
             out.append(f"FY{r['fy']}: not checked (USAspending did not answer)")
+        elif r.get("record_problem"):
+            out.append(f"FY{r['fy']}: {r['record_problem']}")
         elif settled(int(r["fy"]), today):
-            if worst_pct(r) > limit:
+            if worst_pct(r) > limit and between_cleaned_and_raw(r, limit):
+                if notes is not None:
+                    notes.append(f"FY{r['fy']}: USAspending's total lies between our cleaned total and our total with the old copies "
+                                 f"(transactions {r['diff_transactions_pct']}%, dollars {r['diff_obligations_pct']}%): its search still counts some of them")
+            elif worst_pct(r) > limit:
                 out.append(f"FY{r['fy']}: differs from USAspending's total by {worst_pct(r):.2f} percent "
                            f"(transactions {r['diff_transactions_pct']}%, dollars {r['diff_obligations_pct']}%)")
         elif (r["diff_transactions_pct"] or 0) > limit:
@@ -283,8 +338,9 @@ def main(argv=None, run_fn=None):
                 print("USAspending did not answer for some years, so they were not checked. Nothing is committed this week; "
                       "the next run tries again.")
             return 1
-        print(f"Strict check passed: every settled year is within {STRICT_PCT} percent of USAspending's like-for-like total, and no "
-              "recent year holds more transactions than USAspending counts.")
+        print(f"Strict check passed: every settled year is within {STRICT_PCT} percent of USAspending's like-for-like total, or USAspending's total "
+              "lies between our cleaned total and our total with the removed old copies, and no recent year holds more transactions than "
+              "USAspending counts.")
     return 0
 
 
