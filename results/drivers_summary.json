@@ -132,8 +132,8 @@
     "single_share": 0.3110130058041073,
     "n_clusters_offices": 4791,
     "n_parameters": 217,
-    "log_loss": 0.5317174802610845,
-    "mcfadden_r2": 0.14226498060054205,
+    "log_loss": 0.5317174802610843,
+    "mcfadden_r2": 0.14226498060054227,
     "auc_in_sample": 0.7454441811860449
    },
    "civilian except GSA": {
@@ -150,8 +150,8 @@
     "single_share": 0.39530541978215794,
     "n_clusters_offices": 338,
     "n_parameters": 84,
-    "log_loss": 0.5044975212213885,
-    "mcfadden_r2": 0.2482104953797203,
+    "log_loss": 0.5044975212213884,
+    "mcfadden_r2": 0.2482104953797205,
     "auc_in_sample": 0.8159419168669814
    },
    "Department of Defense": {
@@ -310,6 +310,6 @@
   "Out-of-time log loss also moves with shifts in the overall single-offer rate between years; AUC (ranking only) is the steadier measure of how much a block explains.",
   "The sample gives each sector-year the same weight, so pooled effects are not dominated by the very many small Defense and GSA purchase orders; they describe that balanced mix, not every award equally."
  ],
- "runtime_seconds": 107.6,
- "peak_memory_mb": 564
+ "runtime_seconds": 67.1,
+ "peak_memory_mb": 682
 }

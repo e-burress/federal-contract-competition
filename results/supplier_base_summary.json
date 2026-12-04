@@ -506,8 +506,8 @@
   "These are patterns in public data, not accusations and not proof of causes."
  ],
  "privacy": "No company or buying office is named or coded in any output; no statistic describes a single company; cells resting on fewer than 10 companies are blank.",
- "runtime_seconds": 271.4,
- "peak_memory_mb": 667,
+ "runtime_seconds": 122.2,
+ "peak_memory_mb": 879,
  "known_reporting_changes": [
   {
    "agency": "Department of Veterans Affairs",
