@@ -1,23 +1,23 @@
 {
  "forecast_id": "PIO-F2-threshold-fy2027q1-20261024",
- "as_of": "2026-12-09",
+ "as_of": "2026-12-10",
  "data_from": "2026-10-01",
- "data_to": "2026-12-08",
+ "data_to": "2026-12-09",
  "period": {
   "start": "2026-10-01",
   "end": "2026-12-31"
  },
  "provisional": true,
- "n_base_actions": 44833,
- "n_values_used": 44833,
+ "n_base_actions": 45617,
+ "n_values_used": 45617,
  "quantities": [
   {
    "name": "bunching_ratio_350K",
    "threshold": 350000,
-   "so_far": 1.7047928329705573,
+   "so_far": 1.6621665120631157,
    "so_far_95ci": [
-    0.9868584923729151,
-    3.052665319827668
+    0.9754690397523665,
+    3.033805556435091
    ],
    "forecast": 2.027,
    "interval80": [
@@ -29,25 +29,25 @@
   {
    "name": "bunching_ratio_250K",
    "threshold": 250000,
-   "so_far": 1.5773736610315259,
+   "so_far": 1.4992106535847285,
    "so_far_95ci": [
-    1.1341910975047642,
-    2.2090647504523893
+    1.1172350957879167,
+    2.0486989072457846
    ],
    "forecast": 1.229,
    "interval80": [
     0.881,
     1.577
    ],
-   "inside_interval80_so_far": false
+   "inside_interval80_so_far": true
   },
   {
    "name": "po_share_10_15K",
    "threshold": 15000,
-   "so_far": 0.3634085213032581,
+   "so_far": 0.3728301886792453,
    "so_far_95ci": [
-    0.3391812865497076,
-    0.3897451963241437
+    0.34979245283018867,
+    0.3981320754716981
    ],
    "forecast": 0.3607,
    "interval80": [
@@ -60,16 +60,16 @@
  "download_verification": {
   "verified": true,
   "rule": "each file's CSV rows must be within max(5 rows, 0.05 percent) of USAspending's count (search/spending_by_transaction_count) for the same filters and dates",
-  "expected_rows": 65276,
-  "received_rows": 65276,
+  "expected_rows": 67528,
+  "received_rows": 67528,
   "windows": [
    {
     "window": "F2",
     "start": "2026-10-01",
-    "end": "2026-12-08",
+    "end": "2026-12-09",
     "file": "CIVILIAN__F2.zip",
-    "expected_rows": 65276,
-    "received_rows": 65276,
+    "expected_rows": 67528,
+    "received_rows": 67528,
     "verified": true
    }
   ]
