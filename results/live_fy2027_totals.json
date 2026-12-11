@@ -1,9 +1,9 @@
 {
  "fiscal_year": 2027,
- "as_of": "2026-12-10",
+ "as_of": "2026-12-11",
  "data_from": "2026-10-01",
- "data_to": "2026-12-09",
- "usaspending_last_updated": "2026-12-09",
+ "data_to": "2026-12-10",
+ "usaspending_last_updated": "2026-12-10",
  "n_agencies": 31,
  "n_base_awards": 47227,
  "k_single": 1431,
