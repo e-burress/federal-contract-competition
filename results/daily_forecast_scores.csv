@@ -1,5 +1,5 @@
 dimension,group,n_forecasts,n_resolved
-sector,civilian except GSA,0,0
-sector,GSA,0,0
-sector,Department of Defense,0,0
-sector,unknown,0,0
+sector,civilian except GSA,935,0
+sector,GSA,38,0
+sector,Department of Defense,5595,0
+sector,unknown,18,0

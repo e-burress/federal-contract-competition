@@ -1,0 +1,2 @@
+batch_id,forecast_date,made_at_utc,snapshot_date,model_version,model_sha256,n_forecasts,n_civilian_except_gsa,n_gsa,n_defense,n_unknown,n_fresh,mean_forecast,batch_sha256
+PIO-D-20261212,2026-12-12,2026-12-12T05:22:50Z,2026-12-12,v2,b14d3360df098f40786977dcd5c59a9090b04b779f45c50fef670704ce946be1,6586,935,38,5595,18,1257,0.293,373e2456af2addf35bfc77134953258b26b630a40c910cde7905d3721df7655b

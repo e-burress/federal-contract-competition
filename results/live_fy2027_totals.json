@@ -1,11 +1,11 @@
 {
  "fiscal_year": 2027,
- "as_of": "2026-12-11",
+ "as_of": "2026-12-12",
  "data_from": "2026-10-01",
- "data_to": "2026-12-10",
- "usaspending_last_updated": "2026-12-10",
+ "data_to": "2026-12-11",
+ "usaspending_last_updated": "2026-12-11",
  "n_agencies": 31,
- "n_base_awards": 47227,
+ "n_base_awards": 47226,
  "k_single": 1431,
  "n_eval": 23732,
  "share": 0.060298331366930726,
@@ -25,8 +25,8 @@
  "verified": true,
  "download_verification": {
   "rule": "each file's CSV rows must be within max(5 rows, 0.05 percent) of USAspending's count (search/spending_by_transaction_count) for the same filters and dates",
-  "expected_rows": 108067,
-  "received_rows": 108067,
+  "expected_rows": 108066,
+  "received_rows": 108066,
   "problems": []
  }
 }
