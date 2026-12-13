@@ -1,5 +1,5 @@
 {
- "checked_utc": "2026-12-06T15:33:52Z",
+ "checked_utc": "2026-12-13T21:17:22Z",
  "years_present": [
   2008,
   2009,
@@ -45,38 +45,9 @@
  "years_not_answered": [],
  "flag_threshold_pct": 1.0,
  "years_above_threshold": [
-  2012,
-  2013,
-  2014,
-  2015,
-  2016,
-  2017,
-  2018,
-  2019,
-  2020,
-  2021,
-  2022,
-  2023,
-  2024,
-  2025,
   2026
  ],
- "years_explained_by_old_copies": [
-  2012,
-  2013,
-  2014,
-  2015,
-  2016,
-  2017,
-  2018,
-  2019,
-  2020,
-  2021,
-  2022,
-  2023,
-  2024,
-  2025
- ],
+ "years_explained_by_old_copies": [],
  "old_copies_removed": {
   "years": 19,
   "transactions": 42170,
@@ -85,129 +56,129 @@
  "largest_differences": [
   {
    "fy": 2026,
-   "diff_transactions_pct": -6.1116,
-   "diff_obligations_pct": -8.2841
-  },
-  {
-   "fy": 2021,
-   "diff_transactions_pct": -0.1658,
-   "diff_obligations_pct": -4.6311
+   "diff_transactions_pct": -5.9382,
+   "diff_obligations_pct": -5.1135
   },
   {
    "fy": 2024,
-   "diff_transactions_pct": -0.2075,
-   "diff_obligations_pct": -3.1582
+   "diff_transactions_pct": 0.0075,
+   "diff_obligations_pct": 0.0754
   },
   {
    "fy": 2025,
-   "diff_transactions_pct": -0.2732,
-   "diff_obligations_pct": -2.5126
+   "diff_transactions_pct": -0.022,
+   "diff_obligations_pct": 0.0506
   },
   {
-   "fy": 2018,
-   "diff_transactions_pct": -0.1196,
-   "diff_obligations_pct": -2.4193
+   "fy": 2023,
+   "diff_transactions_pct": 0.0057,
+   "diff_obligations_pct": 0.0451
+  },
+  {
+   "fy": 2021,
+   "diff_transactions_pct": 0.0025,
+   "diff_obligations_pct": -0.0249
   }
  ],
- "all_agencies_largest_transaction_gap_pct": 0.2914,
+ "all_agencies_largest_transaction_gap_pct": 0.2921,
  "all_agencies_by_year": {
   "2008": {
-   "diff_transactions_pct": -0.1448,
-   "diff_obligations_pct": -0.354
+   "diff_transactions_pct": -0.1428,
+   "diff_obligations_pct": -0.0598
   },
   "2009": {
-   "diff_transactions_pct": -0.2694,
-   "diff_obligations_pct": -0.5338
+   "diff_transactions_pct": -0.2612,
+   "diff_obligations_pct": -0.072
   },
   "2010": {
-   "diff_transactions_pct": -0.2501,
-   "diff_obligations_pct": -0.6214
+   "diff_transactions_pct": -0.239,
+   "diff_obligations_pct": -0.1007
   },
   "2011": {
-   "diff_transactions_pct": -0.2455,
-   "diff_obligations_pct": -1.0262
+   "diff_transactions_pct": -0.2248,
+   "diff_obligations_pct": -0.0814
   },
   "2012": {
-   "diff_transactions_pct": -0.3033,
-   "diff_obligations_pct": -1.36
+   "diff_transactions_pct": -0.268,
+   "diff_obligations_pct": -0.1189
   },
   "2013": {
-   "diff_transactions_pct": -0.3219,
-   "diff_obligations_pct": -1.4175
+   "diff_transactions_pct": -0.2689,
+   "diff_obligations_pct": -0.1357
   },
   "2014": {
-   "diff_transactions_pct": -0.3463,
-   "diff_obligations_pct": -1.7462
+   "diff_transactions_pct": -0.2797,
+   "diff_obligations_pct": -0.1077
   },
   "2015": {
-   "diff_transactions_pct": -0.3257,
-   "diff_obligations_pct": -1.5127
+   "diff_transactions_pct": -0.2544,
+   "diff_obligations_pct": -0.0913
   },
   "2016": {
-   "diff_transactions_pct": -0.2733,
-   "diff_obligations_pct": -2.1019
+   "diff_transactions_pct": -0.1936,
+   "diff_obligations_pct": -0.0756
   },
   "2017": {
-   "diff_transactions_pct": -0.2946,
-   "diff_obligations_pct": -1.7796
+   "diff_transactions_pct": -0.1987,
+   "diff_obligations_pct": -0.0715
   },
   "2018": {
-   "diff_transactions_pct": -0.3593,
-   "diff_obligations_pct": -2.499
+   "diff_transactions_pct": -0.2405,
+   "diff_obligations_pct": -0.0831
   },
   "2019": {
-   "diff_transactions_pct": -0.3816,
-   "diff_obligations_pct": -2.4879
+   "diff_transactions_pct": -0.2488,
+   "diff_obligations_pct": -0.1826
   },
   "2020": {
-   "diff_transactions_pct": -0.3901,
-   "diff_obligations_pct": -2.234
+   "diff_transactions_pct": -0.2356,
+   "diff_obligations_pct": -0.0923
   },
   "2021": {
-   "diff_transactions_pct": -0.4382,
-   "diff_obligations_pct": -4.6979
+   "diff_transactions_pct": -0.2708,
+   "diff_obligations_pct": -0.0983
   },
   "2022": {
-   "diff_transactions_pct": -0.4586,
-   "diff_obligations_pct": -2.2487
+   "diff_transactions_pct": -0.2855,
+   "diff_obligations_pct": -0.0728
   },
   "2023": {
-   "diff_transactions_pct": -0.4469,
-   "diff_obligations_pct": -2.4819
+   "diff_transactions_pct": -0.2662,
+   "diff_obligations_pct": -0.0557
   },
   "2024": {
-   "diff_transactions_pct": -0.4112,
-   "diff_obligations_pct": -3.2678
+   "diff_transactions_pct": -0.1971,
+   "diff_obligations_pct": -0.0418
   },
   "2025": {
-   "diff_transactions_pct": -0.4479,
-   "diff_obligations_pct": -2.5931
+   "diff_transactions_pct": -0.1977,
+   "diff_obligations_pct": -0.0343
   },
   "2026": {
-   "diff_transactions_pct": -6.2473,
-   "diff_obligations_pct": -8.3264
+   "diff_transactions_pct": -6.075,
+   "diff_obligations_pct": -5.1594
   }
  },
  "table_file_date_by_year": {
-  "2008": "2026-12-06",
-  "2009": "2026-12-06",
-  "2010": "2026-12-06",
-  "2011": "2026-12-06",
-  "2012": "2026-12-06",
-  "2013": "2026-12-06",
-  "2014": "2026-12-06",
-  "2015": "2026-12-06",
-  "2016": "2026-12-06",
-  "2017": "2026-12-06",
-  "2018": "2026-12-06",
-  "2019": "2026-12-06",
-  "2020": "2026-12-06",
-  "2021": "2026-12-06",
-  "2022": "2026-12-06",
-  "2023": "2026-12-06",
-  "2024": "2026-12-06",
-  "2025": "2026-12-06",
-  "2026": "2026-12-06"
+  "2008": "2026-12-13",
+  "2009": "2026-12-13",
+  "2010": "2026-12-13",
+  "2011": "2026-12-13",
+  "2012": "2026-12-13",
+  "2013": "2026-12-13",
+  "2014": "2026-12-13",
+  "2015": "2026-12-13",
+  "2016": "2026-12-13",
+  "2017": "2026-12-13",
+  "2018": "2026-12-13",
+  "2019": "2026-12-13",
+  "2020": "2026-12-13",
+  "2021": "2026-12-13",
+  "2022": "2026-12-13",
+  "2023": "2026-12-13",
+  "2024": "2026-12-13",
+  "2025": "2026-12-13",
+  "2026": "2026-12-13"
  },
  "json_transactions_equal_n_tx": {
   "2008": true,
@@ -230,7 +201,7 @@
   "2025": true,
   "2026": true
  },
- "verdict": "19 of 19 fiscal years were compared with USAspending's own totals for the agencies our downloads ask for. Years above 1 percent: FY2012, FY2013, FY2014, FY2015, FY2016, FY2017, FY2018, FY2019, FY2020, FY2021, FY2022, FY2023, FY2024, FY2025, FY2026; of these, FY2012, FY2013, FY2014, FY2015, FY2016, FY2017, FY2018, FY2019, FY2020, FY2021, FY2022, FY2023, FY2024, FY2025 are explained by old copies (see the caveats). Agencies missing from USAspending's top-tier list hold up to 0.29 percent of a year's transactions. Small differences are expected because USAspending changes its records every day after our download.",
+ "verdict": "19 of 19 fiscal years were compared with USAspending's own totals for the agencies our downloads ask for. Years above 1 percent: FY2026; see the caveats. Agencies missing from USAspending's top-tier list hold up to 0.29 percent of a year's transactions. Small differences are expected because USAspending changes its records every day after our download.",
  "errors": [],
  "caveats": [
   "One combined total per year (civilian and Defense together): our yearly tables hold awards, not agencies, so they cannot be split reliably.",
