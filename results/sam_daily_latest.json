@@ -1,11 +1,11 @@
 {
  "schema": 2,
  "source": "SAM.gov Get Opportunities Public API v2 (api.sam.gov), with a personal API key",
- "built_utc": "2026-12-13T14:15:37Z",
- "through": "2026-12-12",
+ "built_utc": "2026-12-14T05:30:55Z",
+ "through": "2026-12-13",
  "window": {
-  "from": "2026-12-06",
-  "to": "2026-12-12",
+  "from": "2026-12-07",
+  "to": "2026-12-13",
   "days": 7,
   "days_pulled": 7
  },
@@ -16,16 +16,16 @@
  "solicitation_notices_posted": {
   "definition": "notices of a solicitation type posted on the days of the window (new solicitations and amendments); distinct_sol_numbers counts each solicitation number once",
   "all": {
-   "notices": 5003,
-   "distinct_sol_numbers": 4706
+   "notices": 4201,
+   "distinct_sol_numbers": 3906
   },
   "civilian": {
-   "notices": 865,
-   "distinct_sol_numbers": 737
+   "notices": 864,
+   "distinct_sol_numbers": 738
   },
   "dod": {
-   "notices": 4138,
-   "distinct_sol_numbers": 3969
+   "notices": 3337,
+   "distinct_sol_numbers": 3168
   },
   "dod_department_label": "DEPT OF DEFENSE"
  },
@@ -33,11 +33,11 @@
   {
    "department": "VETERANS AFFAIRS, DEPARTMENT OF",
    "distinct_sol_numbers": 185,
-   "notices": 230
+   "notices": 229
   },
   {
    "department": "HOMELAND SECURITY, DEPARTMENT OF",
-   "distinct_sol_numbers": 108,
+   "distinct_sol_numbers": 109,
    "notices": 128
   },
   {
@@ -57,13 +57,13 @@
   },
   {
    "department": "HEALTH AND HUMAN SERVICES, DEPARTMENT OF",
-   "distinct_sol_numbers": 43,
-   "notices": 49
+   "distinct_sol_numbers": 44,
+   "notices": 50
   },
   {
    "department": "STATE, DEPARTMENT OF",
-   "distinct_sol_numbers": 43,
-   "notices": 44
+   "distinct_sol_numbers": 42,
+   "notices": 43
   },
   {
    "department": "GENERAL SERVICES ADMINISTRATION",
@@ -82,25 +82,25 @@
   }
  ],
  "newest_day": {
-  "date": "2026-12-12",
-  "notices_all_types": 19,
+  "date": "2026-12-13",
+  "notices_all_types": 236,
   "by_type": {
-   "Solicitation": 5,
-   "Presolicitation": 4,
+   "Combined Synopsis/Solicitation": 227,
    "Sources Sought": 4,
-   "Combined Synopsis/Solicitation": 3,
-   "Award Notice": 2,
-   "Special Notice": 1
+   "Special Notice": 2,
+   "Award Notice": 1,
+   "Solicitation": 1,
+   "Presolicitation": 1
   }
  },
  "store": {
   "first_day": "2026-11-12",
-  "days_finished": 31,
+  "days_finished": 32,
   "days_short": [],
-  "notices": 28237
+  "notices": 28473
  },
  "requests": {
-  "this_run": 2,
+  "this_run": 1,
   "per_run_cap": 6,
   "daily_limit": 10
  },
