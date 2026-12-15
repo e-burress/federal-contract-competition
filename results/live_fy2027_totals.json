@@ -1,32 +1,32 @@
 {
  "fiscal_year": 2027,
- "as_of": "2026-12-13",
+ "as_of": "2026-12-15",
  "data_from": "2026-10-01",
- "data_to": "2026-12-12",
- "usaspending_last_updated": "2026-12-13",
+ "data_to": "2026-12-14",
+ "usaspending_last_updated": "2026-12-14",
  "n_agencies": 33,
- "n_base_awards": 51345,
- "k_single": 1506,
- "n_eval": 25485,
- "share": 0.05909358446144791,
+ "n_base_awards": 51349,
+ "k_single": 1510,
+ "n_eval": 25489,
+ "share": 0.059241241319785004,
  "ci": [
-  0.05626448576690837,
-  0.062055582396763675
+  0.056408952004468424,
+  0.06220636452292576
  ],
  "excluding_gsa": {
-  "k_single": 966,
-  "n_eval": 3894,
-  "share": 0.24807395993836673,
+  "k_single": 970,
+  "n_eval": 3898,
+  "share": 0.24884556182657774,
   "ci": [
-   0.23476139035274166,
-   0.2618830933370568
+   0.2355248561708343,
+   0.26266080291747923
   ]
  },
  "verified": true,
  "download_verification": {
   "rule": "each file's CSV rows must be within max(5 rows, 0.05 percent) of USAspending's count (search/spending_by_transaction_count) for the same filters and dates",
-  "expected_rows": 115223,
-  "received_rows": 115223,
+  "expected_rows": 115236,
+  "received_rows": 115236,
   "problems": []
  }
 }
