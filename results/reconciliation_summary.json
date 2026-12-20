@@ -1,5 +1,5 @@
 {
- "checked_utc": "2026-12-13T21:17:22Z",
+ "checked_utc": "2026-12-20T12:01:14Z",
  "years_present": [
   2008,
   2009,
@@ -56,129 +56,129 @@
  "largest_differences": [
   {
    "fy": 2026,
-   "diff_transactions_pct": -5.9382,
-   "diff_obligations_pct": -5.1135
+   "diff_transactions_pct": -8.9617,
+   "diff_obligations_pct": -11.0854
   },
   {
-   "fy": 2024,
-   "diff_transactions_pct": 0.0075,
-   "diff_obligations_pct": 0.0754
+   "fy": 2011,
+   "diff_transactions_pct": 0.0284,
+   "diff_obligations_pct": 0.3077
+  },
+  {
+   "fy": 2010,
+   "diff_transactions_pct": 0.0184,
+   "diff_obligations_pct": 0.2471
   },
   {
    "fy": 2025,
-   "diff_transactions_pct": -0.022,
-   "diff_obligations_pct": 0.0506
+   "diff_transactions_pct": 0.0085,
+   "diff_obligations_pct": 0.2175
   },
   {
-   "fy": 2023,
-   "diff_transactions_pct": 0.0057,
-   "diff_obligations_pct": 0.0451
-  },
-  {
-   "fy": 2021,
-   "diff_transactions_pct": 0.0025,
-   "diff_obligations_pct": -0.0249
+   "fy": 2020,
+   "diff_transactions_pct": 0.0383,
+   "diff_obligations_pct": 0.2169
   }
  ],
  "all_agencies_largest_transaction_gap_pct": 0.2921,
  "all_agencies_by_year": {
   "2008": {
-   "diff_transactions_pct": -0.1428,
-   "diff_obligations_pct": -0.0598
+   "diff_transactions_pct": -0.1404,
+   "diff_obligations_pct": -0.0201
   },
   "2009": {
-   "diff_transactions_pct": -0.2612,
-   "diff_obligations_pct": -0.072
+   "diff_transactions_pct": -0.2564,
+   "diff_obligations_pct": 0.0796
   },
   "2010": {
-   "diff_transactions_pct": -0.239,
-   "diff_obligations_pct": -0.1007
+   "diff_transactions_pct": -0.2207,
+   "diff_obligations_pct": 0.1458
   },
   "2011": {
-   "diff_transactions_pct": -0.2248,
-   "diff_obligations_pct": -0.0814
+   "diff_transactions_pct": -0.1965,
+   "diff_obligations_pct": 0.2257
   },
   "2012": {
-   "diff_transactions_pct": -0.268,
-   "diff_obligations_pct": -0.1189
+   "diff_transactions_pct": -0.24,
+   "diff_obligations_pct": 0.0302
   },
   "2013": {
-   "diff_transactions_pct": -0.2689,
-   "diff_obligations_pct": -0.1357
+   "diff_transactions_pct": -0.2391,
+   "diff_obligations_pct": -0.0724
   },
   "2014": {
-   "diff_transactions_pct": -0.2797,
-   "diff_obligations_pct": -0.1077
+   "diff_transactions_pct": -0.214,
+   "diff_obligations_pct": -0.0409
   },
   "2015": {
-   "diff_transactions_pct": -0.2544,
-   "diff_obligations_pct": -0.0913
+   "diff_transactions_pct": -0.1383,
+   "diff_obligations_pct": 0.0316
   },
   "2016": {
-   "diff_transactions_pct": -0.1936,
-   "diff_obligations_pct": -0.0756
+   "diff_transactions_pct": -0.0919,
+   "diff_obligations_pct": 0.1331
   },
   "2017": {
-   "diff_transactions_pct": -0.1987,
-   "diff_obligations_pct": -0.0715
+   "diff_transactions_pct": -0.0657,
+   "diff_obligations_pct": 0.0558
   },
   "2018": {
-   "diff_transactions_pct": -0.2405,
-   "diff_obligations_pct": -0.0831
+   "diff_transactions_pct": -0.1627,
+   "diff_obligations_pct": 0.0042
   },
   "2019": {
-   "diff_transactions_pct": -0.2488,
-   "diff_obligations_pct": -0.1826
+   "diff_transactions_pct": -0.2101,
+   "diff_obligations_pct": 0.0076
   },
   "2020": {
-   "diff_transactions_pct": -0.2356,
-   "diff_obligations_pct": -0.0923
+   "diff_transactions_pct": -0.1972,
+   "diff_obligations_pct": 0.1216
   },
   "2021": {
-   "diff_transactions_pct": -0.2708,
-   "diff_obligations_pct": -0.0983
+   "diff_transactions_pct": -0.2314,
+   "diff_obligations_pct": 0.0804
   },
   "2022": {
-   "diff_transactions_pct": -0.2855,
-   "diff_obligations_pct": -0.0728
+   "diff_transactions_pct": -0.2585,
+   "diff_obligations_pct": -0.0373
   },
   "2023": {
-   "diff_transactions_pct": -0.2662,
-   "diff_obligations_pct": -0.0557
+   "diff_transactions_pct": -0.2421,
+   "diff_obligations_pct": -0.0403
   },
   "2024": {
-   "diff_transactions_pct": -0.1971,
-   "diff_obligations_pct": -0.0418
+   "diff_transactions_pct": -0.1724,
+   "diff_obligations_pct": -0.0135
   },
   "2025": {
-   "diff_transactions_pct": -0.1977,
-   "diff_obligations_pct": -0.0343
+   "diff_transactions_pct": -0.1674,
+   "diff_obligations_pct": 0.1332
   },
   "2026": {
-   "diff_transactions_pct": -6.075,
-   "diff_obligations_pct": -5.1594
+   "diff_transactions_pct": -9.091,
+   "diff_obligations_pct": -11.1256
   }
  },
  "table_file_date_by_year": {
-  "2008": "2026-12-13",
-  "2009": "2026-12-13",
-  "2010": "2026-12-13",
-  "2011": "2026-12-13",
-  "2012": "2026-12-13",
-  "2013": "2026-12-13",
-  "2014": "2026-12-13",
-  "2015": "2026-12-13",
-  "2016": "2026-12-13",
-  "2017": "2026-12-13",
-  "2018": "2026-12-13",
-  "2019": "2026-12-13",
-  "2020": "2026-12-13",
-  "2021": "2026-12-13",
-  "2022": "2026-12-13",
-  "2023": "2026-12-13",
-  "2024": "2026-12-13",
-  "2025": "2026-12-13",
-  "2026": "2026-12-13"
+  "2008": "2026-12-20",
+  "2009": "2026-12-20",
+  "2010": "2026-12-20",
+  "2011": "2026-12-20",
+  "2012": "2026-12-20",
+  "2013": "2026-12-20",
+  "2014": "2026-12-20",
+  "2015": "2026-12-20",
+  "2016": "2026-12-20",
+  "2017": "2026-12-20",
+  "2018": "2026-12-20",
+  "2019": "2026-12-20",
+  "2020": "2026-12-20",
+  "2021": "2026-12-20",
+  "2022": "2026-12-20",
+  "2023": "2026-12-20",
+  "2024": "2026-12-20",
+  "2025": "2026-12-20",
+  "2026": "2026-12-20"
  },
  "json_transactions_equal_n_tx": {
   "2008": true,

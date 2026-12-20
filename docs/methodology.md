@@ -120,7 +120,7 @@ Two forecasts were sealed on October 24, 2026. **PIO-F1** (single-offer chances 
 
 Once a day, `31_daily_forecast.py` forecasts each new open solicitation among the SAM.gov notices pulled day by day from SAM.gov's API (before November 11, 2026: SAM.gov's daily list of active notices) with model version 2 (section 17), writes the day's forecasts to one private batch file and publishes its SHA-256 fingerprint, a row of counts and short hashes of the solicitation numbers in [`forecasts/daily/`](../forecasts/daily/). `32_score_daily.py` scores the sealed batches once the awards appear, with the rule written in every batch: an award counts only if it is a base action with the same normalised solicitation number dated on or after the day offers were due, competed with 1 to 998 offers. Only totals are published, with small cells hidden. The step-by-step guide is [`daily-forecasts.md`](daily-forecasts.md).
 
-<!-- auto:m-daily-forecasts -->**Daily forecasts.** So far: 2 batches holding 6,590 forecasts, the first on December 12, 2026; 1,259 of them fresh (first posted at most 3 days before the forecast). 0 of the 6,590 forecasts checked so far have resolved (as of December 13, 2026). Scores are published once enough forecasts have resolved.<!-- /auto:m-daily-forecasts -->
+<!-- auto:m-daily-forecasts -->**Daily forecasts.** So far: 9 batches holding 9,785 forecasts, the first on December 12, 2026; 4,406 of them fresh (first posted at most 3 days before the forecast). 9 of the 9,785 forecasts checked so far have resolved (as of December 20, 2026). Scores are published once enough forecasts have resolved.<!-- /auto:m-daily-forecasts -->
 
 ## 7. Data-quality monitor
 
