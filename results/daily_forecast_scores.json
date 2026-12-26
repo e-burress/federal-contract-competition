@@ -1,6 +1,6 @@
 {
- "built_utc": "2026-12-24T16:18:17Z",
- "as_of": "2026-12-24",
+ "built_utc": "2026-12-26T14:47:02Z",
+ "as_of": "2026-12-26",
  "what_is_forecast": "p_single_offer: the model's probability that the solicitation's competed award receives exactly one offer, given that it ends in a competed award with a usable offer count. A risk indicator about the market for a requirement, not a statement about anyone's conduct. Baselines: p_sector_rate, p_agency_rate (training-period rates) and p_office_history (the office's shrunk past rate).",
  "outcome_rule": "For each forecast solicitation number S: look at USAspending base actions (modification 0) of purchase orders, definitive contracts and contract vehicles whose normalized solicitation_identifier equals S and whose action date is on or after the record's deadline_date: the calendar date (UTC) of the response deadline posted when the forecast was made. Offers were due at least a day after the forecast, so an award dated before that day cannot come from those offers (it is an earlier award under the same number). If several match, use the earliest (ties: the larger base-and-all-options value). The forecast is RESOLVED only if that award was competed (extent competed A, D, E, F or CDO) and its number of offers is 1 to 998; outcome = 1 if exactly one offer, else 0. Everything else stays unresolved (no award yet, not competed, offers blank or 999) and is not scored.",
  "publication_rule": "Scores are published only when at least 20 forecasts have resolved. Calibration bands and sector, month or freshness rows with fewer than 5 resolved forecasts are hidden, and then the next smallest rows too, until at least two rows with at least 5 resolved forecasts together are hidden. A whole table is hidden if combining the shown sector, month and freshness rows would single out fewer than 5 resolved forecasts. The scores are recomputed only when the number of resolved forecasts has changed by at least 5. So no single forecast can be read from this file or from the difference between two days' files.",
@@ -8,10 +8,10 @@
   "civilian": {
    "source": "USAspending live download of this fiscal year so far (15_civilian_fytd.py)",
    "files": 1,
-   "matching_base_actions": 55,
+   "matching_base_actions": 61,
    "action_dates": [
     "2026-12-03",
-    "2026-12-22"
+    "2026-12-23"
    ]
   },
   "defense": {
@@ -24,26 +24,26 @@
   }
  },
  "batches": {
-  "sealed": 13,
-  "scored": 13,
+  "sealed": 14,
+  "scored": 14,
   "missing": 0,
   "refused": 0,
   "first_forecast_date": "2026-12-12",
-  "last_forecast_date": "2026-12-24"
+  "last_forecast_date": "2026-12-26"
  },
- "n_forecasts": 11792,
- "n_resolved": 32,
- "resolved_share": 0.0027137042062415195,
+ "n_forecasts": 11797,
+ "n_resolved": 38,
+ "resolved_share": 0.0032211579215054675,
  "unresolved": {
-  "no_matching_award_yet": 11754,
+  "no_matching_award_yet": 11753,
   "award_not_competed": 6,
   "offers_blank_or_999": 0
  },
  "counts_by_sector": [
   {
    "sector": "civilian except GSA",
-   "n_forecasts": 1482,
-   "n_resolved": 32
+   "n_forecasts": 1485,
+   "n_resolved": 38
   },
   {
    "sector": "GSA",
@@ -52,7 +52,7 @@
   },
   {
    "sector": "Department of Defense",
-   "n_forecasts": 10234,
+   "n_forecasts": 10236,
    "n_resolved": 0
   },
   {
@@ -64,60 +64,60 @@
  "counts_by_freshness": [
   {
    "group": "fresh",
-   "n_forecasts": 6393,
-   "n_resolved": 12
+   "n_forecasts": 6398,
+   "n_resolved": 14
   },
   {
    "group": "backlog",
    "n_forecasts": 5399,
-   "n_resolved": 20
+   "n_resolved": 24
   }
  ],
  "scores_published": true,
- "scores_note": "Lower Brier and log loss are better; AUC 0.5 is a coin flip. Only 32 resolved forecasts: the scores are noisy. The scores were computed on 2026-12-24 from 32 resolved forecasts. They are recomputed only when the number of resolved forecasts has changed by at least 5, so that no single forecast can be worked out from the difference between two days' files.",
+ "scores_note": "Lower Brier and log loss are better; AUC 0.5 is a coin flip. Only 38 resolved forecasts: the scores are noisy. The scores were computed on 2026-12-26 from 38 resolved forecasts. They are recomputed only when the number of resolved forecasts has changed by at least 5, so that no single forecast can be worked out from the difference between two days' files.",
  "scores": {
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-26",
   "overall": {
-   "n_resolved": 32,
+   "n_resolved": 38,
    "n_single_offer": 4,
-   "observed_share": 0.125,
-   "mean_forecast": 0.11167115624999999,
+   "observed_share": 0.10526315789473684,
+   "mean_forecast": 0.11174150000000004,
    "model": {
-    "brier": 0.07500818342696874,
-    "log_loss": 0.2623654231184668,
-    "auc": 0.8571428571428571
+    "brier": 0.06615499241902631,
+    "log_loss": 0.2403746013685419,
+    "auc": 0.8529411764705882
    },
    "sector_rate": {
-    "brier": 0.11622670062499998,
-    "log_loss": 0.40020854647208226,
+    "brier": 0.10469150325657893,
+    "log_loss": 0.37379296070356416,
     "auc": 0.5
    },
    "agency_rate": {
-    "brier": 0.09974825110128124,
-    "log_loss": 0.3523659556754653,
-    "auc": 0.7723214285714286
+    "brier": 0.09115226764778948,
+    "log_loss": 0.3343008478730793,
+    "auc": 0.7610294117647058
    },
    "office_history": {
-    "brier": 0.10241270550981249,
-    "log_loss": 0.346496804391627,
-    "auc": 0.7455357142857143
+    "brier": 0.09616104717763156,
+    "log_loss": 0.3369212044665745,
+    "auc": 0.7426470588235294
    },
-   "brier_skill_vs_agency_rate": 0.24802507714337985
+   "brier_skill_vs_agency_rate": 0.274236460307846
   },
   "calibration": [
    {
     "band": "0.0 to 0.1",
-    "n": 20,
-    "mean_forecast": 0.053470000000000004,
-    "observed_share": 0.05,
+    "n": 24,
+    "mean_forecast": 0.05444845833333334,
+    "observed_share": 0.041666666666666664,
     "suppressed": false
    },
    {
     "band": "0.1 to 0.2",
-    "n": null,
-    "mean_forecast": null,
-    "observed_share": null,
-    "suppressed": true
+    "n": 9,
+    "mean_forecast": 0.14959166666666668,
+    "observed_share": 0.0,
+    "suppressed": false
    },
    {
     "band": "0.2 to 0.3",
@@ -158,7 +158,7 @@
   "by_sector": [
    {
     "group": "Department of Defense",
-    "n_forecasts": 10234,
+    "n_forecasts": 10236,
     "n_resolved": 0,
     "n_single_offer": 0,
     "observed_share": null,
@@ -184,30 +184,30 @@
    },
    {
     "group": "civilian except GSA",
-    "n_forecasts": 1482,
-    "n_resolved": 32,
+    "n_forecasts": 1485,
+    "n_resolved": 38,
     "n_single_offer": 4,
-    "observed_share": 0.125,
-    "mean_forecast": 0.11167115624999999,
+    "observed_share": 0.10526315789473684,
+    "mean_forecast": 0.11174150000000004,
     "model": {
-     "brier": 0.07500818342696874,
-     "log_loss": 0.2623654231184668,
-     "auc": 0.8571428571428571
+     "brier": 0.06615499241902631,
+     "log_loss": 0.2403746013685419,
+     "auc": 0.8529411764705882
     },
     "sector_rate": {
-     "brier": 0.11622670062499998,
-     "log_loss": 0.40020854647208226,
+     "brier": 0.10469150325657893,
+     "log_loss": 0.37379296070356416,
      "auc": 0.5
     },
     "agency_rate": {
-     "brier": 0.09974825110128124,
-     "log_loss": 0.3523659556754653,
-     "auc": 0.7723214285714286
+     "brier": 0.09115226764778948,
+     "log_loss": 0.3343008478730793,
+     "auc": 0.7610294117647058
     },
     "office_history": {
-     "brier": 0.10241270550981249,
-     "log_loss": 0.346496804391627,
-     "auc": 0.7455357142857143
+     "brier": 0.09616104717763156,
+     "log_loss": 0.3369212044665745,
+     "auc": 0.7426470588235294
     },
     "suppressed": false
    },
@@ -228,30 +228,30 @@
   "by_month": [
    {
     "group": "2026-12",
-    "n_forecasts": 11792,
-    "n_resolved": 32,
+    "n_forecasts": 11797,
+    "n_resolved": 38,
     "n_single_offer": 4,
-    "observed_share": 0.125,
-    "mean_forecast": 0.11167115624999999,
+    "observed_share": 0.10526315789473684,
+    "mean_forecast": 0.11174150000000004,
     "model": {
-     "brier": 0.07500818342696874,
-     "log_loss": 0.2623654231184668,
-     "auc": 0.8571428571428571
+     "brier": 0.06615499241902631,
+     "log_loss": 0.2403746013685419,
+     "auc": 0.8529411764705882
     },
     "sector_rate": {
-     "brier": 0.11622670062499998,
-     "log_loss": 0.40020854647208226,
+     "brier": 0.10469150325657893,
+     "log_loss": 0.37379296070356416,
      "auc": 0.5
     },
     "agency_rate": {
-     "brier": 0.09974825110128124,
-     "log_loss": 0.3523659556754653,
-     "auc": 0.7723214285714286
+     "brier": 0.09115226764778948,
+     "log_loss": 0.3343008478730793,
+     "auc": 0.7610294117647058
     },
     "office_history": {
-     "brier": 0.10241270550981249,
-     "log_loss": 0.346496804391627,
-     "auc": 0.7455357142857143
+     "brier": 0.09616104717763156,
+     "log_loss": 0.3369212044665745,
+     "auc": 0.7426470588235294
     },
     "suppressed": false
    }
@@ -260,57 +260,57 @@
    {
     "group": "backlog",
     "n_forecasts": 5399,
-    "n_resolved": 20,
+    "n_resolved": 24,
     "n_single_offer": 3,
-    "observed_share": 0.15,
-    "mean_forecast": 0.10855604999999999,
+    "observed_share": 0.125,
+    "mean_forecast": 0.10518345833333333,
     "model": {
-     "brier": 0.09597237248354999,
-     "log_loss": 0.32226264752284806,
-     "auc": 0.8235294117647058
+     "brier": 0.08209273034170833,
+     "log_loss": 0.28447348510206494,
+     "auc": 0.8253968253968254
     },
     "sector_rate": {
-     "brier": 0.13083795062499998,
-     "log_loss": 0.43366828844553834,
+     "brier": 0.11622670062499997,
+     "log_loss": 0.4002085464720822,
      "auc": 0.5
     },
     "agency_rate": {
-     "brier": 0.11794909614595002,
-     "log_loss": 0.39531281699123266,
-     "auc": 0.6666666666666666
+     "brier": 0.10572928224787499,
+     "log_loss": 0.3687706524629715,
+     "auc": 0.6587301587301587
     },
     "office_history": {
-     "brier": 0.11962831371964999,
-     "log_loss": 0.3899143434916153,
-     "auc": 0.6666666666666666
+     "brier": 0.110064373853125,
+     "log_loss": 0.37215322704769144,
+     "auc": 0.6587301587301587
     },
     "suppressed": false
    },
    {
     "group": "fresh",
-    "n_forecasts": 6393,
-    "n_resolved": 12,
+    "n_forecasts": 6398,
+    "n_resolved": 14,
     "n_single_offer": 1,
-    "observed_share": 0.08333333333333333,
-    "mean_forecast": 0.116863,
+    "observed_share": 0.07142857142857142,
+    "mean_forecast": 0.12298385714285713,
     "model": {
-     "brier": 0.04006786833266667,
-     "log_loss": 0.1625367157778313,
+     "brier": 0.03883315598014285,
+     "log_loss": 0.16477651496821683,
      "auc": 1.0
     },
     "sector_rate": {
-     "brier": 0.09187461729166664,
-     "log_loss": 0.34444230984965535,
+     "brier": 0.08491687919642854,
+     "log_loss": 0.3285090993861048,
      "auc": 0.5
     },
     "agency_rate": {
-     "brier": 0.06941350936016666,
-     "log_loss": 0.2807878534825199,
+     "brier": 0.06616309976192856,
+     "log_loss": 0.27520975429040684,
      "auc": 1.0
     },
     "office_history": {
-     "brier": 0.07372002516008333,
-     "log_loss": 0.27413423922498,
+     "brier": 0.0723267728767857,
+     "log_loss": 0.2765234514703742,
      "auc": 1.0
     },
     "suppressed": false
