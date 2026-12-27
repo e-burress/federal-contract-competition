@@ -1,11 +1,11 @@
 {
  "schema": 2,
  "source": "SAM.gov Get Opportunities Public API v2 (api.sam.gov), with a personal API key",
- "built_utc": "2026-12-26T14:44:32Z",
- "through": "2026-12-25",
+ "built_utc": "2026-12-27T15:19:05Z",
+ "through": "2026-12-26",
  "window": {
-  "from": "2026-12-19",
-  "to": "2026-12-25",
+  "from": "2026-12-20",
+  "to": "2026-12-26",
   "days": 7,
   "days_pulled": 7
  },
@@ -16,16 +16,16 @@
  "solicitation_notices_posted": {
   "definition": "notices of a solicitation type posted on the days of the window (new solicitations and amendments); distinct_sol_numbers counts each solicitation number once",
   "all": {
-   "notices": 2622,
-   "distinct_sol_numbers": 2536
+   "notices": 2616,
+   "distinct_sol_numbers": 2533
   },
   "civilian": {
-   "notices": 475,
-   "distinct_sol_numbers": 439
+   "notices": 467,
+   "distinct_sol_numbers": 434
   },
   "dod": {
-   "notices": 2147,
-   "distinct_sol_numbers": 2097
+   "notices": 2149,
+   "distinct_sol_numbers": 2099
   },
   "dod_department_label": "DEPT OF DEFENSE"
  },
@@ -42,8 +42,8 @@
   },
   {
    "department": "HOMELAND SECURITY, DEPARTMENT OF",
-   "distinct_sol_numbers": 47,
-   "notices": 50
+   "distinct_sol_numbers": 44,
+   "notices": 45
   },
   {
    "department": "JUSTICE, DEPARTMENT OF",
@@ -72,8 +72,8 @@
   },
   {
    "department": "GENERAL SERVICES ADMINISTRATION",
-   "distinct_sol_numbers": 19,
-   "notices": 24
+   "distinct_sol_numbers": 17,
+   "notices": 21
   },
   {
    "department": "NATIONAL AERONAUTICS AND SPACE ADMINISTRATION",
@@ -82,21 +82,23 @@
   }
  ],
  "newest_day": {
-  "date": "2026-12-25",
-  "notices_all_types": 2,
+  "date": "2026-12-26",
+  "notices_all_types": 15,
   "by_type": {
-   "Justification": 1,
-   "Combined Synopsis/Solicitation": 1
+   "Award Notice": 6,
+   "Combined Synopsis/Solicitation": 5,
+   "Presolicitation": 3,
+   "Solicitation": 1
   }
  },
  "store": {
   "first_day": "2026-11-12",
-  "days_finished": 44,
+  "days_finished": 45,
   "days_short": [],
-  "notices": 39940
+  "notices": 39955
  },
  "requests": {
-  "this_run": 2,
+  "this_run": 1,
   "per_run_cap": 6,
   "daily_limit": 10
  },
