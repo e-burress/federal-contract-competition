@@ -8,16 +8,16 @@
   "end": "2026-12-31"
  },
  "provisional": true,
- "n_base_actions": 58150,
- "n_values_used": 58150,
+ "n_base_actions": 58154,
+ "n_values_used": 58154,
  "quantities": [
   {
    "name": "bunching_ratio_350K",
    "threshold": 350000,
-   "so_far": 1.8043783503472846,
+   "so_far": 1.804378350347287,
    "so_far_95ci": [
-    1.0636763168362222,
-    3.0053564044395227
+    1.0683619963390458,
+    2.988008531620819
    ],
    "forecast": 2.027,
    "interval80": [
@@ -29,10 +29,10 @@
   {
    "name": "bunching_ratio_250K",
    "threshold": 250000,
-   "so_far": 1.4171465804832475,
+   "so_far": 1.4171465804832466,
    "so_far_95ci": [
-    1.0906022293783892,
-    1.8524427679944437
+    1.073748249757754,
+    1.8214796682779677
    ],
    "forecast": 1.229,
    "interval80": [
@@ -44,10 +44,10 @@
   {
    "name": "po_share_10_15K",
    "threshold": 15000,
-   "so_far": 0.372737556561086,
+   "so_far": 0.3728813559322034,
    "so_far_95ci": [
-    0.3506787330316742,
-    0.3939621040723982
+    0.35084745762711866,
+    0.3943502824858757
    ],
    "forecast": 0.3607,
    "interval80": [
@@ -60,16 +60,16 @@
  "download_verification": {
   "verified": true,
   "rule": "each file's CSV rows must be within max(5 rows, 0.05 percent) of USAspending's count (search/spending_by_transaction_count) for the same filters and dates",
-  "expected_rows": 86416,
-  "received_rows": 86416,
+  "expected_rows": 86424,
+  "received_rows": 86424,
   "windows": [
    {
     "window": "F2",
     "start": "2026-10-01",
     "end": "2026-12-28",
     "file": "CIVILIAN__F2.zip",
-    "expected_rows": 86416,
-    "received_rows": 86416,
+    "expected_rows": 86424,
+    "received_rows": 86424,
     "verified": true
    }
   ]
