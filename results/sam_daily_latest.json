@@ -1,11 +1,11 @@
 {
  "schema": 2,
  "source": "SAM.gov Get Opportunities Public API v2 (api.sam.gov), with a personal API key",
- "built_utc": "2026-12-30T23:29:33Z",
- "through": "2026-12-29",
+ "built_utc": "2026-12-31T06:20:43Z",
+ "through": "2026-12-30",
  "window": {
-  "from": "2026-12-23",
-  "to": "2026-12-29",
+  "from": "2026-12-24",
+  "to": "2026-12-30",
   "days": 7,
   "days_pulled": 7
  },
@@ -16,34 +16,34 @@
  "solicitation_notices_posted": {
   "definition": "notices of a solicitation type posted on the days of the window (new solicitations and amendments); distinct_sol_numbers counts each solicitation number once",
   "all": {
-   "notices": 1597,
-   "distinct_sol_numbers": 1540
+   "notices": 1931,
+   "distinct_sol_numbers": 1898
   },
   "civilian": {
-   "notices": 378,
-   "distinct_sol_numbers": 354
+   "notices": 313,
+   "distinct_sol_numbers": 306
   },
   "dod": {
-   "notices": 1219,
-   "distinct_sol_numbers": 1186
+   "notices": 1618,
+   "distinct_sol_numbers": 1592
   },
   "dod_department_label": "DEPT OF DEFENSE"
  },
  "top10_civilian_departments": [
   {
-   "department": "INTERIOR, DEPARTMENT OF THE",
-   "distinct_sol_numbers": 101,
-   "notices": 115
+   "department": "VETERANS AFFAIRS, DEPARTMENT OF",
+   "distinct_sol_numbers": 103,
+   "notices": 103
   },
   {
-   "department": "VETERANS AFFAIRS, DEPARTMENT OF",
-   "distinct_sol_numbers": 88,
-   "notices": 90
+   "department": "INTERIOR, DEPARTMENT OF THE",
+   "distinct_sol_numbers": 39,
+   "notices": 42
   },
   {
    "department": "HOMELAND SECURITY, DEPARTMENT OF",
-   "distinct_sol_numbers": 30,
-   "notices": 32
+   "distinct_sol_numbers": 28,
+   "notices": 29
   },
   {
    "department": "STATE, DEPARTMENT OF",
@@ -57,52 +57,51 @@
   },
   {
    "department": "AGRICULTURE, DEPARTMENT OF",
-   "distinct_sol_numbers": 15,
-   "notices": 16
+   "distinct_sol_numbers": 17,
+   "notices": 17
   },
   {
    "department": "JUSTICE, DEPARTMENT OF",
-   "distinct_sol_numbers": 13,
-   "notices": 13
-  },
-  {
-   "department": "GENERAL SERVICES ADMINISTRATION",
-   "distinct_sol_numbers": 11,
-   "notices": 12
-  },
-  {
-   "department": "TRANSPORTATION, DEPARTMENT OF",
-   "distinct_sol_numbers": 11,
-   "notices": 12
+   "distinct_sol_numbers": 14,
+   "notices": 14
   },
   {
    "department": "HEALTH AND HUMAN SERVICES, DEPARTMENT OF",
+   "distinct_sol_numbers": 13,
+   "notices": 14
+  },
+  {
+   "department": "NATIONAL AERONAUTICS AND SPACE ADMINISTRATION",
    "distinct_sol_numbers": 10,
    "notices": 11
+  },
+  {
+   "department": "TRANSPORTATION, DEPARTMENT OF",
+   "distinct_sol_numbers": 10,
+   "notices": 10
   }
  ],
  "newest_day": {
-  "date": "2026-12-29",
-  "notices_all_types": 1165,
+  "date": "2026-12-30",
+  "notices_all_types": 1090,
   "by_type": {
-   "Award Notice": 508,
-   "Combined Synopsis/Solicitation": 373,
-   "Solicitation": 148,
-   "Sources Sought": 50,
-   "Presolicitation": 42,
-   "Special Notice": 27,
-   "Justification": 16,
-   "Sale of Surplus Property": 1
+   "Combined Synopsis/Solicitation": 598,
+   "Award Notice": 218,
+   "Solicitation": 158,
+   "Sources Sought": 45,
+   "Presolicitation": 41,
+   "Special Notice": 19,
+   "Justification": 11
   }
  },
  "store": {
   "first_day": "2026-11-12",
-  "days_finished": 48,
+  "days_finished": 49,
   "days_short": [],
-  "notices": 42110
+  "notices": 43200
  },
  "requests": {
-  "this_run": 3,
+  "this_run": 2,
   "per_run_cap": 6,
   "daily_limit": 10
  },
